@@ -12,6 +12,7 @@ import {
   BookOpen,
   Settings,
   Sparkles,
+  ChartNoAxesCombined,
 } from "lucide-react";
 import type { ComponentType } from "react";
 import { IconeLampiao } from "@/components/ui/IconeLampiao";
@@ -34,6 +35,7 @@ const ICONES: Record<AbaId, IconeNav> = {
   compras: ShoppingCart,
   estoque: Boxes,
   financeiro: Wallet,
+  lucro: ChartNoAxesCombined,
   catalogo: BookOpen,
   vixe: IconeLampiao,
   configuracoes: Settings,
@@ -56,7 +58,7 @@ export const NAV_ITEMS: { id: AbaId; href: string; label: string; icon: IconeNav
 export const GRUPOS_NAV: { label: string | null; itens: AbaId[] }[] = [
   // Sem título: a Vixe é uma entrada só no menu; os segmentos dela (Alertas, Preço…)
   // ficam dentro da própria página, para não encher a barra lateral.
-  { label: null, itens: ["dashboard", "vixe"] },
+  { label: null, itens: ["dashboard", "lucro", "vixe"] },
   { label: "Vendas", itens: ["pdv", "vendas", "catalogo"] },
   { label: "Produtos & Estoque", itens: ["precificacao", "produtos", "anuncio", "estoque"] },
   { label: "Compras", itens: ["compras", "fornecedores"] },
