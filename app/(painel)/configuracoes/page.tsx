@@ -9,15 +9,8 @@ import { resumoConexoes } from "@/lib/marketplace/pedidos-servidor";
 import { estadoDoTeste, type EstadoTesteBruto } from "@/lib/ia/teste";
 import type { IaCadastrada } from "@/components/configuracoes/AbaIA";
 import type { FreteConfig } from "@/components/configuracoes/AbaFrete";
-import type { DadosPlano } from "@/components/configuracoes/AbaPlano";
-import { provedorCobranca } from "@/lib/cobranca";
 import { FISCAL_PADRAO, type FiscalConfigTela } from "@/components/configuracoes/AbaFiscal";
 import type { DadosEquipe, OperadorTela } from "@/components/configuracoes/AbaEquipe";
-import type { Plano, ResumoAssinatura } from "@/lib/planos";
-import { headers } from "next/headers";
-import { urlDoSite } from "@/lib/site";
-import { lerResumoIndicacoes } from "@/lib/indicacao";
-import type { EstadoIndicacoes } from "@/components/configuracoes/IndiqueCard";
 import type { CrediarioConfig } from "./actions";
 import {
   ConfiguracoesClient,
@@ -29,7 +22,6 @@ import {
   type FormaPagamento,
   type PerfilNegocio,
 } from "./ConfiguracoesClient";
-import { MasterConfiguracoesClient } from "./MasterConfiguracoesClient";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Configurações" };
@@ -38,17 +30,9 @@ export default async function ConfiguracoesPage({ searchParams }: { searchParams
   const { shopee, aba } = await searchParams;
   const supabase = await createClient();
 
-  // Master não roda loja nenhuma por esta conta — categorias, canais, armazéns, formas de
-  // pagamento e perfil do negócio não fazem sentido pra ela. Papel e e-mail vêm do
-  // middleware, antes do Promise.all grande de dado de loja, que nem chega a rodar para master.
+  // Papel e e-mail vêm do middleware.
   const acesso = await acessoAtual();
   const user = acesso ? { id: acesso.userId, email: acesso.email } : null;
-
-  if (acesso?.papel === "master") {
-    // Planos (0057): o master edita preço e limites aqui. Sem a migração, o bloco explica.
-    const planosRes = await supabase.from("planos").select("*").order("ordem");
-    return <MasterConfiguracoesClient email={user?.email ?? ""} planos={planosRes.error ? null : ((planosRes.data ?? []) as Plano[])} />;
-  }
 
   const [categoriasRes, canaisRes, lojasRes, faixasRes, contasRes, armazensRes, formasPagamentoRes, contagemRes, perfilRes, conexoesRes, pinAdmin, diasRes, camposCartao] =
     await Promise.all([
@@ -158,36 +142,6 @@ export default async function ConfiguracoesPage({ searchParams }: { searchParams
   const { data: testeBruto } = await supabase.rpc("ia_estado_teste").maybeSingle<EstadoTesteBruto>();
   const teste = testeBruto ? estadoDoTeste(testeBruto, new Date()) : null;
 
-  // Plano (0057): catálogo + resumo da conta. Sem a migração, a aba explica.
-  // Indicação (0078): sem a migração a RPC não existe e o cartão pede para aplicar; outro
-  // erro (conta pendente/suspensa) só esconde o cartão.
-  const [planosRes, assinaturaRes, indicacoesRes, cabecalhos] = await Promise.all([
-    supabase.from("planos").select("*").eq("ativo", true).order("ordem"),
-    supabase.rpc("minha_assinatura"),
-    supabase.rpc("minhas_indicacoes"),
-    headers(),
-  ]);
-  if (indicacoesRes.error && indicacoesRes.error.code !== "PGRST202" && indicacoesRes.error.code !== "42883") {
-    console.error("[configuracoes] falha ao carregar indicações:", indicacoesRes.error.message);
-  }
-  const indicacoes: EstadoIndicacoes = indicacoesRes.error
-    ? indicacoesRes.error.code === "PGRST202" || indicacoesRes.error.code === "42883"
-      ? "sem-migracao"
-      : null
-    : lerResumoIndicacoes(indicacoesRes.data);
-  const hostAtual = cabecalhos.get("x-forwarded-host") ?? cabecalhos.get("host");
-  const siteUrl = urlDoSite() ?? (hostAtual ? `${cabecalhos.get("x-forwarded-proto") ?? (hostAtual.startsWith("localhost") ? "http" : "https")}://${hostAtual}` : "");
-  const plano: DadosPlano | null =
-    planosRes.error || assinaturaRes.error || !assinaturaRes.data
-      ? null
-      : {
-          planos: ((planosRes.data ?? []) as Plano[]).map((p) => ({ ...p, preco_mensal: Number(p.preco_mensal) })),
-          resumo: assinaturaRes.data as ResumoAssinatura,
-          indicacoes,
-          siteUrl,
-          cobrancaAutomatica: provedorCobranca() !== null,
-        };
-
   // Pix e encargos do crediário (0065). Consulta à parte: sem a migração as colunas não
   // existem e o perfil inteiro não pode cair junto — o card explica.
   const crediarioRes = await supabase.from("perfil_negocio").select("pix_chave, pix_nome, pix_cidade, multa_atraso_pct, juros_mes_pct").maybeSingle();
@@ -242,7 +196,7 @@ export default async function ConfiguracoesPage({ searchParams }: { searchParams
 
   return (
     <ConfiguracoesClient
-      // Remonta ao trocar de `?aba=` (clicar no plano do topo já estando em Configurações).
+      // Remonta ao trocar de `?aba=`.
       key={aba ?? "inicio"}
       abaUrl={aba}
       categorias={categorias}
@@ -258,7 +212,6 @@ export default async function ConfiguracoesPage({ searchParams }: { searchParams
       iaSistemaOk={Boolean(process.env.GEMINI_API_KEY)}
       teste={teste}
       frete={frete}
-      plano={plano}
       fiscal={fiscal}
       equipe={equipe}
       crediario={crediario}

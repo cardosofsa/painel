@@ -555,18 +555,15 @@ export function ProdutosClient({
   return (
     <>
       <PageHeader
+        eyebrow="Cadastro"
         title="Produtos"
+        descricao="Catálogo único de SKUs com custo, preço, estoque e vínculo com os anúncios."
         actions={
           <>
             <Button variant="secondary" onClick={() => setExportando(true)}>Exportar</Button>
             {!emInsumos && (
               <Link href="/produtos/mapeamento" className={classesBotao({ variant: "secondary" })}>
-                Mapeamento de Anúncio
-              </Link>
-            )}
-            {!emInsumos && (
-              <Link href="/anuncio" className={classesBotao({ variant: "secondary" })}>
-                Anúncio Infinito
+                Vincular anúncios
               </Link>
             )}
             {/* Custos de itens que não são produto: puxados na Precificação, nas Variações e nos Kits. */}
@@ -574,9 +571,9 @@ export function ProdutosClient({
               Registrar custo
             </Link>
             {emInsumos ? (
-              <Button variant="primary" onClick={() => abrirInsumo(null)} disabled={semTipo}>+ Cadastrar Insumo / Embalagem</Button>
+              <Button variant="primary" onClick={() => abrirInsumo(null)} disabled={semTipo}>Novo insumo</Button>
             ) : (
-              <Button variant="primary" onClick={abrirNovo}>+ Cadastrar Produto</Button>
+              <Button variant="primary" onClick={abrirNovo}>Novo produto</Button>
             )}
           </>
         }
@@ -667,7 +664,7 @@ export function ProdutosClient({
       <Card padding="nenhum" className={`overflow-hidden transition-opacity ${lista.pendente ? "opacity-60" : ""}`}>
         {filtrados.length === 0 ? (
           emInsumos && !semTipo && filtrosAtivos === 0 && !lista.texto ? (
-            <EmptyState icon={PackageSearch} title="Nenhum insumo ou embalagem ainda" description="Cadastre caixas, fitas, etiquetas e outros itens que você compra e usa, mas não vende. Eles não aparecem no PDV nem na vitrine." action={<Button variant="primary" onClick={() => abrirInsumo(null)}>+ Cadastrar Insumo / Embalagem</Button>} />
+            <EmptyState icon={PackageSearch} title="Nenhum insumo ou embalagem ainda" description="Cadastre caixas, fitas, etiquetas e outros itens que você compra e usa, mas não vende. Eles não aparecem no PDV nem na vitrine." action={<Button variant="primary" onClick={() => abrirInsumo(null)}>Novo insumo</Button>} />
           ) : (
             <EmptyState icon={PackageSearch} title={emInsumos ? "Nenhum item encontrado" : "Nenhum produto encontrado"} description="Ajuste a busca ou os filtros para ver resultados." />
           )

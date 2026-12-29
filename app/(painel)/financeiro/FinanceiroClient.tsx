@@ -4,7 +4,7 @@ import { useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/Button";
-import { Card, CardEyebrow, HeroMetric } from "@/components/ui/Card";
+import { Card, CardSubtitle, CardTitle } from "@/components/ui/Card";
 import { StatusChip } from "@/components/ui/Badge";
 import { Table, Thead, Th, Tr, Td } from "@/components/ui/Table";
 import { InfoTooltip } from "@/components/ui/InfoTooltip";
@@ -12,7 +12,6 @@ import { useConfirm } from "@/components/ui/ConfirmModal";
 import { RowMenu } from "@/components/ui/RowMenu";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Wallet, Receipt, AlertTriangle, ShieldCheck, Download, History, Plus } from "lucide-react";
-import Link from "next/link";
 import { CashFlowChart, CategoryBarChart } from "@/components/charts/dinamicos";
 import { formatBRL, formatarDataIso, hojeIsoLocal, classeValor } from "@/lib/format";
 import { matrizParaCsv, baixarArquivo, centavos } from "@/lib/csv";
@@ -137,7 +136,7 @@ const ABAS_FIN = [
   { id: "a-receber", rotulo: "A receber" },
   { id: "historico", rotulo: "Histórico" },
   { id: "lancamentos", rotulo: "Lançamentos" },
-  { id: "resultado", rotulo: "Resultado" },
+  { id: "resultado", rotulo: "DRE do sistema" },
 ] as const;
 type AbaFin = (typeof ABAS_FIN)[number]["id"];
 /** `?aba=a-pagar` (link da Vixe) → "A pagar". Desconhecido: Visão geral. */
@@ -289,7 +288,6 @@ export function FinanceiroClient({
   const receitaMensal = fluxoCaixaDiario.reduce((a, d) => a + d.entradas, 0);
   const despesasMensais = despesasPorCategoria.reduce((a, d) => a + d.valor, 0);
   const resultadoMensal = receitaMensal - despesasMensais;
-  const margemLiquidaPct = receitaMensal > 0 ? (resultadoMensal / receitaMensal) * 100 : 0;
 
   const totalAPagar = contasPagarReceber.filter((c) => c.tipo === "pagar" && c.status === "pendente").reduce((a, c) => a + restanteParcela(c), 0);
   // O que falta (valor - valor_pago): recebido em parte (0065) não conta de novo.
@@ -421,20 +419,22 @@ export function FinanceiroClient({
   return (
     <>
       <PageHeader
+        eyebrow="Tesouraria"
         title="Financeiro"
+        descricao="Caixa, contas a pagar e a receber, projeção e lançamentos da empresa."
         actions={
           <>
-            <Button variant="secondary" onClick={() => setModalLimpar(true)}>
-              Limpar Dados
+            <Button variant="ghost" onClick={() => setModalLimpar(true)}>
+              Limpar dados
             </Button>
             <Button variant="secondary" onClick={exportarRelatorio}>
-              <Download size={14} /> Exportar Relatório
+              <Download size={14} /> Exportar
             </Button>
             <Button variant="secondary" onClick={() => setModalDespesa(true)}>
-              Nova Despesa Fixa
+              Despesa fixa
             </Button>
             <Button variant="primary" onClick={() => setModalMovimentacao(true)}>
-              + Nova Entrada / Saída
+              Novo lançamento
             </Button>
           </>
         }
@@ -445,11 +445,11 @@ export function FinanceiroClient({
       <TabPanel key={aba} tabValue={aba}>
       {aba === "visao" && (
         <>
-      {/* Os alertas moram na Vixe (estoque, margem, preço, contas e crediário). Aqui fica só
-          o resumo do que é do Financeiro: o que venceu e o que vence nos próximos 7 dias. */}
-      <Link
-        href="/vixe"
-        className={`mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border px-4 py-2.5 text-sm hover:bg-surface-2 ${
+      {/* Faixa de situação: o que venceu e o que vence em 7 dias, com atalho para A pagar. */}
+      <button
+        type="button"
+        onClick={() => setAba("a-pagar")}
+        className={`mb-5 w-full flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border px-4 py-3 text-sm text-left hover:bg-surface-2 ${
           vencidos.length > 0 ? "border-negative/40 bg-negative-soft" : "border-border bg-surface-1"
         }`}
       >
@@ -465,48 +465,41 @@ export function FinanceiroClient({
             {vencendo.length > 0 && `${vencendo.length} vencendo em 7 dias`}
           </span>
         )}
-        <span className="ml-auto text-accent">Ver todos os alertas na Vixe ›</span>
-      </Link>
+        <span className="ml-auto text-accent">Ver contas a pagar ›</span>
+      </button>
 
-
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
-        <Card>
-          <CardEyebrow>Receita do Mês</CardEyebrow>
-          <HeroMetric value={formatBRL(receitaMensal)} />
-        </Card>
-        <Card>
-          <CardEyebrow>Despesas do Mês</CardEyebrow>
-          <HeroMetric value={formatBRL(despesasMensais)} />
-        </Card>
-        <Card>
-          <CardEyebrow>
-            Resultado do Mês <InfoTooltip text="Receita do mês menos despesas do mês (Fluxo de Caixa dos últimos 30 dias)." />
-          </CardEyebrow>
-          <HeroMetric
-            value={formatBRL(resultadoMensal)}
-            accent
-            valorNumerico={resultadoMensal}
-            caption={`Margem líquida: ${margemLiquidaPct.toFixed(1).replace(".", ",")}%`}
-          />
-        </Card>
-        <Card>
-          <CardEyebrow>
-            Saldo Líquido Realizado <InfoTooltip text="Entradas menos saídas de todos os lançamentos já registrados, somados no banco." />
-          </CardEyebrow>
-          <HeroMetric value={formatBRL(saldoLiquido)} valorNumerico={saldoLiquido} />
-        </Card>
-      </div>
-
+      {/* Indicadores de tesouraria, numa faixa só (padrão de relatório de caixa). */}
+      <Card padding="nenhum" className="mb-5 overflow-hidden">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 divide-border">
+          {[
+            { rotulo: "Caixa disponível", valor: saldoAtual, nota: "Contas, sem cartões" },
+            { rotulo: "A receber em 30 dias", valor: projecao30Dias.aReceber + projecao30Dias.crediario + projecao30Dias.repasses, nota: `Repasses ${formatBRL(projecao30Dias.repasses)}`, cls: "text-positive" },
+            { rotulo: "A pagar em 30 dias", valor: -(projecao30Dias.aPagar + projecao30Dias.despesasFixas), nota: `Fixas ${formatBRL(projecao30Dias.despesasFixas)}`, cls: "text-negative" },
+            { rotulo: `Saldo previsto em ${rotuloMes(inicioDoMes(hojeServidor ?? hojeIso)).split(" ")[0]}`, valor: projecaoMes.saldoProjetado, nota: `Sem repasses ${formatBRL(projecaoMes.saldoConservador)}` },
+            { rotulo: "Resultado de caixa no mês", valor: resultadoMensal, nota: `Entrou ${formatBRL(receitaMensal)} · saiu ${formatBRL(despesasMensais)}` },
+          ].map((k, n) => (
+            <div key={k.rotulo} className={`px-5 py-5 min-w-0 ${n > 0 ? "lg:border-l border-border" : ""} ${n % 2 === 1 ? "sm:border-l" : ""}`}>
+              <div className="text-sm text-text-secondary truncate first-letter:uppercase">{k.rotulo}</div>
+              <div className={`mt-1.5 font-mono text-[1.5rem] leading-none font-semibold tracking-[-0.02em] ${k.cls ?? (k.valor < 0 ? "text-negative" : "text-text-primary")}`}>{formatBRL(k.valor)}</div>
+              <div className="mt-2 text-xs text-text-tertiary truncate">{k.nota}</div>
+            </div>
+          ))}
+        </div>
+        <div className="border-t border-border bg-surface-2/50 px-5 py-2.5 text-xs text-text-tertiary flex flex-wrap gap-x-4">
+          <span>Saldo líquido de todos os lançamentos: <span className={`font-mono ${classeValor(saldoLiquido)}`}>{formatBRL(saldoLiquido)}</span></span>
+          <span>Em 30 dias: <span className="font-mono">{formatBRL(projecao30Dias.saldoProjetado)}</span></span>
+        </div>
+      </Card>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5">
         <Card className="lg:col-span-2">
-          <h2 className="text-base font-semibold text-text-primary mb-1">Fluxo de Caixa — Últimos 30 dias</h2>
-          <p className="text-xs text-text-tertiary mb-2">Entradas e saídas diárias</p>
+          <CardTitle>Fluxo de caixa, últimos 30 dias</CardTitle>
+          <CardSubtitle className="mb-3">Entradas e saídas por dia</CardSubtitle>
           <CashFlowChart data={fluxoCaixaDiario} />
         </Card>
         <Card>
-          <h2 className="text-base font-semibold text-text-primary mb-1">Saídas por Categoria</h2>
-          <p className="text-xs text-text-tertiary mb-2">Mês atual</p>
+          <CardTitle>Saídas por categoria</CardTitle>
+          <CardSubtitle className="mb-3">Mês atual</CardSubtitle>
           <CategoryBarChart data={despesasPorCategoria} />
         </Card>
       </div>
@@ -515,7 +508,7 @@ export function FinanceiroClient({
       <Card className="mb-5">
         <div className="flex items-start justify-between gap-3 flex-wrap mb-4">
           <div>
-            <h2 className="text-base font-semibold text-text-primary mb-1">Projeção de Fluxo de Caixa</h2>
+            <CardTitle>Projeção de caixa</CardTitle>
             <p className="text-xs text-text-tertiary">Saldo atual das contas somado ao que ainda está previsto entrar e sair até o fim de {rotuloMes(inicioDoMes(hojeServidor ?? hojeIso))}</p>
           </div>
           <Button variant="secondary" size="sm" onClick={() => setAnaliseAberta(true)}>
@@ -524,7 +517,7 @@ export function FinanceiroClient({
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
           <div>
-            <div className="text-xs text-text-tertiary mb-1">Saldo Atual</div>
+            <div className="text-xs text-text-tertiary mb-1">Saldo atual</div>
             <div className="font-mono text-xl text-text-primary">{formatBRL(saldoAtual)}</div>
           </div>
           <div>
@@ -538,7 +531,7 @@ export function FinanceiroClient({
             </div>
           </div>
           <div>
-            <div className="text-xs text-text-tertiary mb-1">Saldo Projetado (fim do mês)</div>
+            <div className="text-xs text-text-tertiary mb-1">Saldo projetado (fim do mês)</div>
             <div className={`font-mono text-2xl font-semibold ${projecaoMes.saldoProjetado >= 0 ? "text-accent" : "text-negative"}`}>
               {formatBRL(projecaoMes.saldoProjetado)}
             </div>
@@ -583,8 +576,8 @@ export function FinanceiroClient({
 
       <div className="mb-5">
       <Card>
-        <h2 className="text-base font-semibold text-text-primary mb-1">Saldos em Conta</h2>
-        <p className="text-xs text-text-tertiary mb-4">Tempo real</p>
+        <CardTitle>Saldos em conta</CardTitle>
+        <CardSubtitle className="mb-4">Tempo real</CardSubtitle>
         <div className="space-y-4">
           {contas.map((c) =>
             ehCartao(c) ? (

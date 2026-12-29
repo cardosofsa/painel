@@ -21,45 +21,44 @@
    ============================================================ */
 
 :root {
-  --background: #fafafa;
+  --background: #f9f9fb;
   --surface-1: #ffffff;
-  --surface-2: #f4f4f5;
-  --surface-3: #e4e4e7;
-  --border: #d9d9de;
-  --border-forte: #c2c2c9;
+  --surface-2: #f3f3f6;
+  --surface-3: #e7e7ed;
+  --border: #e2e2e9;
+  --border-forte: #c8c8d3;
 
-  --text-primary: #18181b;
-  --text-secondary: #52525b;
-  /* #71717a passaria sobre branco (4,83), mas cai para 4,40 sobre `--surface-2`, que é o
-     fundo da linha em hover — e é justamente lá que o texto terciário da tabela vive. */
-  --text-tertiary: #6b6b74;
+  --text-primary: #15151c;
+  --text-secondary: #4a4a57;
+  /* Terciário precisa passar 4,5:1 também sobre `--surface-2` (linha em hover). */
+  --text-tertiary: #676775;
 
-  --accent: #3b4d1f;
-  --accent-hover: #2c3a17;
-  --accent-soft: #e8ede0;
+  /* Índigo (2027), na linha das fintechs (Mercury, Stripe): um único acento, usado com
+     parcimônia em ação e destaque. */
+  --accent: #4b53d3;
+  --accent-hover: #3c43b5;
+  --accent-soft: #eef0fd;
   --accent-on: #ffffff;
 
-  /* Faixa da marca (lateral do login/cadastro, chamada final da página inicial). Não usa o
-     accent porque no escuro ele vira um verde-limão claro com texto preto: berrante, e
-     o fundo da marca precisa continuar escuro nos dois temas. */
-  --marca-fundo: #2f3e18;
-  --marca-realce: #44592a;
-  --marca-borda: #4f6532;
-  --marca-texto: #f7f8f2;
-  --marca-texto-suave: #d3dbc3;
-  --marca-sol: #e9b949;
+  /* Faixa da marca: lateral do login. Preto-índigo nos dois temas, realce lavanda. */
+  --marca-fundo: #111118;
+  --marca-realce: #1c1c27;
+  --marca-borda: #2b2b3b;
+  --marca-texto: #f3f3f8;
+  --marca-texto-suave: #b7b7c9;
+  --marca-sol: #b3b9ff;
 
-  --positive: #15803d;
-  --positive-soft: #f0fdf4;
-  --negative: #dc2626;
-  --negative-soft: #fef2f2;
+  --positive: #157a46;
+  --positive-soft: #ecf7f0;
+  --negative: #c4323a;
+  --negative-soft: #fcf0f1;
 
   --radius: 0.5rem;
 
   /* Elevação. Nível 1 = card e botão, 2 = popover, 3 = modal. */
-  --sombra-1: 0 1px 2px 0 rgb(24 24 27 / 0.05);
-  --sombra-2: 0 4px 12px -2px rgb(24 24 27 / 0.1), 0 2px 4px -2px rgb(24 24 27 / 0.06);
-  --sombra-3: 0 16px 40px -8px rgb(24 24 27 / 0.18), 0 4px 12px -4px rgb(24 24 27 / 0.1);
+  --sombra-1: 0 1px 2px 0 rgb(20 20 35 / 0.06);
+  --sombra-2: 0 4px 12px -2px rgb(20 20 35 / 0.1), 0 2px 4px -2px rgb(20 20 35 / 0.06);
+  --sombra-3: 0 16px 40px -8px rgb(20 20 35 / 0.18), 0 4px 12px -4px rgb(20 20 35 / 0.1);
 
   /* Movimento. Antes havia 150ms (padrão do Tailwind), 200ms e 180ms convivendo sem
      critério; agora são dois valores e uma curva só. */
@@ -85,37 +84,37 @@
   --grafico-2: #bf7c00;
   --grafico-3: #7d5ec4;
   --grafico-4: #6f9a30;
-  --grafico-grade: #e9e9ec;
+  --grafico-grade: #ececf1;
 }
 
 :root[data-theme="dark"] {
-  --background: #0a0a0c;
-  --surface-1: #18181b;
-  --surface-2: #232326;
-  --surface-3: #2e2e33;
-  --border: #35353c;
-  --border-forte: #47474f;
+  --background: #0e0e13;
+  --surface-1: #16161d;
+  --surface-2: #1e1e27;
+  --surface-3: #282832;
+  --border: #2a2a35;
+  --border-forte: #3c3c4b;
 
-  --text-primary: #f4f4f5;
-  --text-secondary: #b4b4bd;
-  --text-tertiary: #8a8a94;
+  --text-primary: #ededf3;
+  --text-secondary: #b4b4c3;
+  --text-tertiary: #8d8d9e;
 
-  --accent: #8fae55;
-  --accent-hover: #a0bf64;
-  --accent-soft: #232b18;
-  --accent-on: #0a0a0c;
+  --accent: #8f97ff;
+  --accent-hover: #a6acff;
+  --accent-soft: #1f2142;
+  --accent-on: #0e0e13;
 
-  --marca-fundo: #141b0c;
-  --marca-realce: #222d14;
-  --marca-borda: #2c3a1b;
-  --marca-texto: #eef2e6;
-  --marca-texto-suave: #b4c09e;
-  --marca-sol: #e0b04a;
+  --marca-fundo: #0b0b10;
+  --marca-realce: #17171f;
+  --marca-borda: #24242f;
+  --marca-texto: #ededf3;
+  --marca-texto-suave: #a9a9bc;
+  --marca-sol: #b3b9ff;
 
   --positive: #4ade80;
-  --positive-soft: #14291d;
+  --positive-soft: #11261b;
   --negative: #f87171;
-  --negative-soft: #2d1616;
+  --negative-soft: #2c1619;
 
   /* No escuro a sombra preta some no fundo preto. A elevação vem de um halo claro na
      borda superior, que é como o olho lê "isto está mais perto". */
@@ -127,7 +126,7 @@
   --grafico-2: #bd8420;
   --grafico-3: #9b7fd4;
   --grafico-4: #7d9c45;
-  --grafico-grade: #2a2a2f;
+  --grafico-grade: #24242e;
 }
 
 @theme inline {
@@ -162,7 +161,9 @@
   --font-sans: var(--font-geist);
   /* Monoespaçada de verdade: é ela que alinha as colunas de R$, SKU e data nas tabelas.
      Antes apontava para a --font-geist proporcional, e todo `font-mono` era decorativo. */
-  --font-mono: var(--font-geist-mono);
+  /* 2027: números na fonte da interface com algarismos tabulares (padrão Stripe/Mercury).
+     Os dígitos continuam alinhados em coluna, sem a cara de terminal da monoespaçada. */
+  --font-mono: var(--font-geist);
 
   --radius-DEFAULT: var(--radius);
 
@@ -189,6 +190,8 @@ body {
 .tabular,
 .font-mono {
   font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.01em;
 }
 
 ::selection {
@@ -310,25 +313,6 @@ body {
     14px 100%,
     14px 100%;
   background-attachment: local, local, scroll, scroll;
-}
-
-/* Página inicial: seção que entra ao rolar (`components/landing/Revelar.tsx`). Só o que
-   o script marcou como "aguardando" fica escondido; sem script, tudo aparece. */
-.revelar {
-  transition:
-    opacity 600ms var(--curva),
-    transform 600ms var(--curva);
-}
-.revelar[data-revelar="aguardando"] {
-  opacity: 0;
-  transform: translateY(16px);
-}
-
-/* Fundo do topo da página inicial: brilho do accent suave, segue o tema pelos tokens. */
-.fundo-hero {
-  background:
-    radial-gradient(60% 55% at 85% 20%, var(--accent-soft) 0%, transparent 70%),
-    radial-gradient(40% 40% at 5% 0%, var(--accent-soft) 0%, transparent 70%);
 }
 
 /*

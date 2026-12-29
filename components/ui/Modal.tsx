@@ -227,7 +227,7 @@ export function FormField({
  */
 export const campoBase =
   "h-9 px-3 bg-surface-1 border border-border rounded-md text-sm text-text-primary " +
-  "outline-none focus:border-accent hover:border-border-forte transition-colors duration-[--duracao-rapida]";
+  "outline-none focus:border-accent focus:ring-4 focus:ring-accent/15 hover:border-border-forte transition-[color,border-color,box-shadow] duration-[--duracao-rapida]";
 
 /** Campo de formulário: ocupa a linha inteira. É o caso de tudo que vive num `FormField`. */
 export const inputClass = `w-full ${campoBase}`;

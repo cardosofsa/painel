@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { toast } from "sonner";
-import { ArrowLeft, ExternalLink, Link2, RefreshCw, Search } from "lucide-react";
+import { ArrowLeft, ExternalLink, ImageIcon, Link2, ListPlus, RefreshCw, Search } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -19,6 +19,8 @@ import { executarComToast } from "@/lib/acao-cliente";
 import type { AbaMapeamento } from "@/lib/marketplace/anuncios-mapeamento";
 import { desmapearAnuncio, detectarAnuncios } from "../mapeamento-actions";
 import { MapearAnuncioModal } from "./MapearAnuncioModal";
+import { CadastroLoteModal } from "./CadastroLoteModal";
+import { preencherFotosPelosAnuncios } from "../lote-actions";
 
 export type PlataformaMapeamento = "shopee" | "mercadolivre";
 export interface LojaMapeamento {
@@ -64,6 +66,7 @@ export function MapeamentoClient({
   const lista = useListaNaUrl({ ...filtro, plataforma });
   const [pending, startTransition] = useTransition();
   const [mapeando, setMapeando] = useState<AnuncioLinha | null>(null);
+  const [lote, setLote] = useState(false);
   const atuais = lista.atuais;
 
   function detectar() {
@@ -73,6 +76,13 @@ export function MapeamentoClient({
       const { anuncios: n, lojas: l, erros } = r.dado;
       if (l > 0) toast.success(`${n} ${n === 1 ? "anúncio detectado" : "anúncios detectados"} em ${l} ${l === 1 ? "loja" : "lojas"}.`);
       if (erros.length) toast.error(`Falhou em ${erros.length} ${erros.length === 1 ? "loja" : "lojas"}: ${erros[0]}`);
+    });
+  }
+
+  function usarFotos() {
+    startTransition(async () => {
+      const r = await executarComToast(preencherFotosPelosAnuncios(), { erro: "Erro ao copiar as fotos" });
+      if (r.ok) toast.success(r.dado.atualizados ? `${r.dado.atualizados} produto(s) ganharam a foto do anúncio.` : "Todos os produtos vinculados já têm foto.");
     });
   }
 
@@ -129,6 +139,12 @@ export function MapeamentoClient({
         actions={
           <>
             {voltar}
+            <Button variant="secondary" onClick={usarFotos} disabled={pending}>
+              <ImageIcon size={14} /> Usar fotos dos anúncios
+            </Button>
+            <Button variant="secondary" onClick={() => setLote(true)}>
+              <ListPlus size={14} /> Cadastrar pelos anúncios
+            </Button>
             <Button variant="primary" onClick={detectar} loading={pending}>
               <RefreshCw size={14} /> Detectar anúncios
             </Button>
@@ -263,6 +279,7 @@ export function MapeamentoClient({
       </Card>
 
       {mapeando && <MapearAnuncioModal key={mapeando.id} anuncio={mapeando} onClose={() => setMapeando(null)} />}
+      {lote && <CadastroLoteModal onClose={() => setLote(false)} />}
     </>
   );
 }

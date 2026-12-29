@@ -21,14 +21,15 @@ describe("ehOuComeca", () => {
 
 describe("rotaPublica", () => {
   it("abre sem sessão o que precisa abrir sem sessão", () => {
-    for (const rota of ["/", "/login", "/signup", "/recuperar", "/auth/callback", "/auth/reset", "/vitrine/minha-loja", "/privacidade", "/termos"]) {
+    for (const rota of ["/", "/login", "/recuperar", "/auth/callback", "/auth/reset", "/vitrine/minha-loja", "/privacidade", "/termos"]) {
       expect(rotaPublica(rota), rota).toBe(true);
     }
   });
 
-  it("inclui a calculadora pública e a verificação de saúde", () => {
-    expect(rotaPublica("/calculadora")).toBe(true);
+  it("inclui a verificação de saúde; cadastro e calculadora pública não existem mais", () => {
     expect(rotaPublica("/api/saude")).toBe(true);
+    expect(rotaPublica("/signup")).toBe(false);
+    expect(rotaPublica("/calculadora")).toBe(false);
   });
 
   it("webhooks, cron e relatório de CSP chegam sem sessão", () => {
@@ -49,15 +50,14 @@ describe("rotaPublica", () => {
 
   it("não libera rota que só começa parecido", () => {
     expect(rotaPublica("/loginx")).toBe(false);
-    expect(rotaPublica("/calculadora-interna")).toBe(false);
     expect(rotaPublica("/api/saudeX")).toBe(false);
   });
 });
 
 describe("rotaDeEntrada", () => {
-  it("é só login e cadastro", () => {
+  it("é só o login", () => {
     expect(rotaDeEntrada("/login")).toBe(true);
-    expect(rotaDeEntrada("/signup")).toBe(true);
+    expect(rotaDeEntrada("/signup")).toBe(false);
   });
 
   // Regra documentada no CLAUDE.md: com sessão (do link de recuperação), ser rota de entrada
@@ -92,7 +92,7 @@ describe("rotaExigeSegundoFator", () => {
   });
 
   it("rotas públicas sem sessão não exigem", () => {
-    for (const rota of ["/", "/login", "/signup", "/recuperar", "/auth/callback", "/vitrine/x", "/api/cron/shopee", "/calculadora"]) {
+    for (const rota of ["/", "/login", "/recuperar", "/auth/callback", "/vitrine/x", "/api/cron/shopee"]) {
       expect(rotaExigeSegundoFator(rota), rota).toBe(false);
     }
   });
@@ -152,7 +152,6 @@ describe("destinoSeguro", () => {
     expect(destinoSeguro("/auth/mfa")).toBe(DESTINO_PADRAO);
     expect(destinoSeguro("/auth/mfa?next=/vendas")).toBe(DESTINO_PADRAO);
     expect(destinoSeguro("/login")).toBe(DESTINO_PADRAO);
-    expect(destinoSeguro("/signup")).toBe(DESTINO_PADRAO);
   });
 
   it("não volta para rota de API (a requisição desviada pode ter sido um fetch)", () => {

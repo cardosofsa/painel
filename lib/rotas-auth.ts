@@ -30,7 +30,6 @@ export function ehOuComeca(pathname: string, bases: readonly string[]): boolean 
  */
 export const ROTAS_PUBLICAS = [
   "/login",
-  "/signup",
   "/recuperar",
   "/auth/callback",
   "/auth/reset",
@@ -38,8 +37,6 @@ export const ROTAS_PUBLICAS = [
   // Exigidas pelo Google (e pela LGPD) para publicar o login: precisam abrir sem sessão.
   "/privacidade",
   "/termos",
-  // Calculadora de preço aberta ao público (sem conta).
-  "/calculadora",
   // Quem faz o pedido é o cliente final, que nunca teve login. Sem esta linha o POST
   // viraria um redirect para /login e o carrinho nunca enviaria.
   "/api/vitrine",
@@ -60,7 +57,6 @@ export const ROTAS_PUBLICAS = [
   "/api/cobranca/webhook",
   // Buscadores e prévias de link (WhatsApp, redes) leem estes sem sessão.
   "/robots.txt",
-  "/sitemap.xml",
   "/opengraph-image",
 ] as const;
 
@@ -75,7 +71,7 @@ export function rotaPublica(pathname: string): boolean {
  * tela, tornando a redefinição de senha inalcançável por construção. `/auth/mfa` também não:
  * quem está nela tem sessão (aal1) e precisa ficar.
  */
-export const ROTAS_DE_ENTRADA = ["/login", "/signup"] as const;
+export const ROTAS_DE_ENTRADA = ["/login"] as const;
 
 export function rotaDeEntrada(pathname: string): boolean {
   return ehOuComeca(pathname, ROTAS_DE_ENTRADA);

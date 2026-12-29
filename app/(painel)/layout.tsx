@@ -6,7 +6,7 @@ import { GuardaNumericos } from "@/components/ui/GuardaNumericos";
 import { after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { acessoAtual } from "@/lib/supabase/acesso-servidor";
-import { ABAS_OBRIGATORIAS, normalizarAbas } from "@/lib/acesso";
+import { TODAS_AS_ABAS } from "@/lib/acesso";
 
 export default async function PainelLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
@@ -22,11 +22,11 @@ export default async function PainelLayout({ children }: { children: React.React
     await supabase.rpc("tocar_ultimo_acesso");
   });
 
-  const ehMaster = acesso?.papel === "master";
+  // Uso pessoal: a conta dona enxerga todas as telas; só um turno de operador restringe.
   const abasOperador = acesso?.operador && acesso.operador.id !== "dono" ? acesso.operador.abas : null;
-  // Avisos de WhatsApp (Vixe → Mensagens) no sino: só para quem enxerga a aba Vixe.
-  const veMensagens = !ehMaster && !!acesso?.abas.includes("vixe") && (!abasOperador || abasOperador.includes("vixe"));
-  const abasDaPessoa = ehMaster ? [] : normalizarAbas(acesso?.abas ?? ABAS_OBRIGATORIAS).filter((a) => !abasOperador || abasOperador.includes(a));
+  // Vixe saiu do menu em 2027: o sino não busca mais os avisos de WhatsApp dela.
+  const veMensagens = false;
+  const abasDaPessoa = TODAS_AS_ABAS.filter((a) => !abasOperador || abasOperador.includes(a));
   const operador = acesso?.operador?.nome ?? null;
   const exigeOperador = !!acesso?.exigeOperador;
 
@@ -34,13 +34,13 @@ export default async function PainelLayout({ children }: { children: React.React
     <SidebarMobileProvider>
       <GuardaNumericos />
       <div className="flex min-h-screen bg-background">
-        <Sidebar abas={acesso?.abas ?? ABAS_OBRIGATORIAS} ehMaster={ehMaster} abasOperador={abasOperador} />
+        <Sidebar abas={TODAS_AS_ABAS} abasOperador={abasOperador} />
         <div className="flex-1 flex flex-col min-w-0">
           {/* Os dados do cabeçalho chegam em streaming: a página não espera por eles. */}
           <Suspense fallback={<TopBarReserva abas={abasDaPessoa} operador={operador} exigeOperador={exigeOperador} />}>
-            <TopBarServidor ehMaster={ehMaster} abas={abasDaPessoa} veMensagens={veMensagens} operador={operador} exigeOperador={exigeOperador} />
+            <TopBarServidor abas={abasDaPessoa} veMensagens={veMensagens} operador={operador} exigeOperador={exigeOperador} />
           </Suspense>
-          <main className="flex-1 p-4 sm:p-6 print:p-0 max-w-[1700px] w-full mx-auto">{children}</main>
+          <main className="flex-1 px-4 py-5 sm:px-8 sm:py-7 print:p-0 max-w-[1600px] w-full mx-auto">{children}</main>
         </div>
       </div>
     </SidebarMobileProvider>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alertasLucro, dreDoDia, dreDoMes, margem, resultadoSkus, vereditoPreco, type PainelLucro } from "./painel-lucro";
+import { alertasLucro, dreDoDia, dreDoMes, margem, resultadoSkus, resumoExecutivo, vereditoPreco, type PainelLucro } from "./painel-lucro";
 import { painelLucroSchema } from "./validacao";
 
 const dia = (o: Partial<PainelLucro["dias"][number]>) => ({ data: "2026-12-01", loja: "A", pedidos: 1, faturamento: 100, taxas: 30, imposto: 5, cmv: 40, cmv_pendente: false, ads: 5 as number | null, ads_parcial: false, ...o });
@@ -71,5 +71,27 @@ describe("painelLucroSchema", () => {
   it("recusa outra versão e mês inválido", () => {
     expect(painelLucroSchema.safeParse({ ...base, versao: 2 }).success).toBe(false);
     expect(painelLucroSchema.safeParse({ ...base, mes: "2026-13" }).success).toBe(false);
+  });
+});
+
+describe("resumoExecutivo", () => {
+  it("sem fechamento importado não há resumo", () => expect(resumoExecutivo([])).toBeNull());
+
+  it("usa o mês mais recente e soma só os meses do mesmo ano", () => {
+    const nov: PainelLucro = { ...base, mes: "2026-11", dias: [dia({ data: "2026-11-30" })], ads_acumulado: [], despesas: [] };
+    const jan: PainelLucro = { ...base, mes: "2027-01", dias: [dia({ data: "2027-01-01" })], ads_acumulado: [], despesas: [] };
+    const r = resumoExecutivo([base, jan, nov])!;
+    expect(r.mes).toBe("2027-01");
+    expect(r.ano).toMatchObject({ ano: "2027", meses: 1, faturamento: 100, diasFechados: 1 });
+    expect(r.projecaoAnual).toBe(36500);
+    expect(r.progressoMeta).toBeCloseTo(0.0001);
+  });
+
+  it("série por dia e margem líquida do mês batem com a DRE", () => {
+    const r = resumoExecutivo([base])!;
+    expect(r.serie.map((d) => d.data)).toEqual(["2026-12-01", "2026-12-02"]);
+    expect(r.dre.liquido).toBe(48);
+    expect(r.margemLiquida).toBeCloseTo(0.16);
+    expect(r.ultimoDia).toBe("2026-12-02");
   });
 });

@@ -5,6 +5,11 @@ const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL
   : undefined;
 
 const nextConfig: NextConfig = {
+  turbopack: {
+    // O unzipper ^0.12.5 (forçado em `overrides` por segurança; vem do exceljs) tem um
+    // `require("@aws-sdk/client-s3")` para ler zip do S3, caminho que o app nunca usa.
+    resolveAlias: { "@aws-sdk/client-s3": "./lib/vazio/aws-s3.js" },
+  },
   experimental: {
     // Voltar para uma página já visitada (ou reabrir uma aba) usa o cache do navegador por 30 s
     // em vez de refazer todas as consultas. Toda mutação do app termina em `revalidatePath`, que

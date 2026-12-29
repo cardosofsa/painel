@@ -41,7 +41,6 @@ import type { EstadoTeste } from "@/lib/ia/teste";
 import { AbaCanais, type DadosMarketplaceCanais } from "@/components/configuracoes/AbaCanais";
 import { AbaDados } from "@/components/configuracoes/AbaDados";
 import { AbaFrete, type FreteConfig } from "@/components/configuracoes/AbaFrete";
-import { AbaPlano, type DadosPlano } from "@/components/configuracoes/AbaPlano";
 import { AbaFiscal, type FiscalConfigTela } from "@/components/configuracoes/AbaFiscal";
 import { AbaEquipe, type DadosEquipe } from "@/components/configuracoes/AbaEquipe";
 import { ContaModal, FormaPagamentoModal, ArmazemModal, ROTULO_TIPO_FORMA } from "@/components/configuracoes/ModaisCadastro";
@@ -101,14 +100,14 @@ export const ICONES_CANAL: Record<string, LucideIcon> = {
   Facebook: Users,
 };
 
-const ABAS = ["Canais de Venda", "Categorias", "Armazéns", "Transações", "Frete", "Fiscal", "Equipe", "IA", "Dados", "Plano", "Conta"] as const;
+const ABAS = ["Canais de Venda", "Categorias", "Armazéns", "Transações", "Frete", "Fiscal", "Equipe", "IA", "Dados", "Conta"] as const;
 type Aba = (typeof ABAS)[number];
 /** As 11 telas em 5 grupos: menos abas na tela, e o que é parecido fica junto. */
 const GRUPOS: { id: string; rotulo: string; abas: Aba[] }[] = [
   { id: "negocio", rotulo: "Negócio", abas: ["Conta", "Categorias", "Armazéns"] },
   { id: "vendas", rotulo: "Vendas", abas: ["Canais de Venda", "Transações", "Frete"] },
   { id: "fiscal-ia", rotulo: "Fiscal e IA", abas: ["Fiscal", "IA"] },
-  { id: "equipe", rotulo: "Equipe e plano", abas: ["Equipe", "Plano"] },
+  { id: "equipe", rotulo: "Equipe", abas: ["Equipe"] },
   { id: "dados", rotulo: "Dados", abas: ["Dados"] },
 ];
 const GRUPOS_TABS = GRUPOS.map((g) => ({ value: g.id, label: g.rotulo }));
@@ -119,7 +118,7 @@ const ROTULO_SUBABA: Partial<Record<Aba, string>> = { Conta: "Conta e negócio",
 /** "Canais de Venda" → "canais-de-venda": o mesmo formato que os links do sistema usam. */
 const slugDaAba = (a: Aba) => a.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, "-");
 
-/** `?aba=plano` (link do plano no topo) → "Plano". Sem parâmetro ou desconhecido: a primeira. */
+/** `?aba=fiscal` → "Fiscal". Sem parâmetro ou desconhecido: a primeira. */
 function abaDaUrl(param: string | undefined): Aba {
   const alvo = (param ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   return ABAS.find((a) => slugDaAba(a) === alvo) ?? "Conta";
@@ -140,7 +139,6 @@ export function ConfiguracoesClient({
   teste,
   marketplace,
   frete,
-  plano,
   fiscal,
   equipe,
   abaUrl,
@@ -155,7 +153,6 @@ export function ConfiguracoesClient({
   /** 0062; null = migração ausente. */
   fiscal: FiscalConfigTela | null;
   /** 0057; null = migração ausente. */
-  plano: DadosPlano | null;
   /** 0055; null = migração ausente. */
   frete: FreteConfig | null;
   /** Conexões da API por loja e o estado da integração (Canais de venda). */
@@ -472,7 +469,6 @@ export function ConfiguracoesClient({
           </Card>
         </div>
       )}
-      {aba === "Plano" && <AbaPlano dados={plano} />}
       {aba === "Fiscal" && <AbaFiscal fiscal={fiscal} cofreOk={cofreOk} />}
       {aba === "Equipe" && <AbaEquipe dados={equipe} />}
       {aba === "Frete" && <AbaFrete frete={frete} cofreOk={cofreOk} cepSugerido={perfil.empresa.cep ?? ""} />}

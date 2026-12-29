@@ -110,12 +110,12 @@ test("caixa: vende em Dinheiro, mostra o comprovante e cancela", async ({ page }
 
   await test.step("login", () => entrar(page));
 
-  await test.step("Dashboard abre sem erro", () => abrirTela(page, "/dashboard", /Visão Geral|Painel/, "Dashboard"));
+  await test.step("Dashboard abre sem erro", () => abrirTela(page, "/dashboard", /Visão geral|Painel/i, "Dashboard"));
 
   let numero: string | null = null;
   try {
     await test.step("PDV: adiciona um produto ativo com estoque", async () => {
-      await abrirTela(page, "/pdv", /^PDV$/, "PDV");
+      await abrirTela(page, "/pdv", /^(PDV|Ponto de venda)$/, "PDV");
       // Carrinho que ficou de uma rodada anterior (o PDV guarda no aparelho) começa vazio.
       const esvaziar = page.getByRole("button", { name: /Esvaziar|Limpar/ }).first();
       if (await esvaziar.isVisible().catch(() => false)) {

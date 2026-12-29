@@ -11,7 +11,7 @@
  */
 
 export const ABAS = [
-  { id: "dashboard", label: "Home", href: "/dashboard" },
+  { id: "dashboard", label: "Visão geral", href: "/dashboard" },
   { id: "pdv", label: "PDV", href: "/pdv" },
   { id: "vendas", label: "Vendas", href: "/vendas" },
   { id: "precificacao", label: "Precificação", href: "/precificacao" },
@@ -22,7 +22,7 @@ export const ABAS = [
   { id: "compras", label: "Compras", href: "/compras" },
   { id: "estoque", label: "Estoque", href: "/estoque" },
   { id: "financeiro", label: "Financeiro", href: "/financeiro" },
-  { id: "lucro", label: "Lucro", href: "/lucro" },
+  { id: "lucro", label: "Resultado (DRE)", href: "/lucro" },
   { id: "catalogo", label: "Catálogo", href: "/catalogo" },
   { id: "vixe", label: "Vixe", href: "/vixe" },
   { id: "configuracoes", label: "Configurações", href: "/configuracoes" },
@@ -43,7 +43,7 @@ export const ABAS_OBRIGATORIAS: AbaId[] = ["dashboard", "configuracoes"];
 export const ABAS_PADRAO: AbaId[] = ["dashboard", "pdv", "produtos", "anuncio", "estoque", "vixe", "configuracoes"];
 
 /** Rotas de dentro do painel que não pertencem a nenhuma aba (o painel master tem regra própria). */
-const ROTAS_LIVRES = ["/admin"];
+const ROTAS_LIVRES: string[] = [];
 
 /** Qual aba responde por uma rota. Devolve null pra rota que não é de aba nenhuma. */
 export function abaDaRota(pathname: string): AbaId | null {

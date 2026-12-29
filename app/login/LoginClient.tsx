@@ -97,18 +97,7 @@ export function LoginClient() {
   }
 
   return (
-    <CartaoAuth
-      titulo="Entrar"
-      rodape={
-        <>
-          Não tem conta?{" "}
-          <Link href="/signup" className="text-accent hover:underline">
-            Criar conta
-          </Link>
-          <LinksLegais className="mt-2" />
-        </>
-      }
-    >
+    <CartaoAuth titulo="Bem-vindo de volta" descricao="Entre para ver o resultado do dia." rodape={<LinksLegais />}>
       <form onSubmit={entrar}>
         <FormField label="E-mail">
           <input

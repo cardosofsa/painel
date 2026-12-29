@@ -78,11 +78,11 @@ export function MfaClient({ destino }: { destino: string }) {
 
   return (
     <CartaoAuth
-      titulo="Verificação em duas etapas"
-      descricao="Abra o app autenticador do celular e digite o código de 6 números da sua conta."
+      titulo="Confirme que é você"
+      descricao="Aparelho novo ou sessão encerrada: digite o código de 6 números do app autenticador. Depois disso este aparelho fica lembrado e o código não é pedido de novo, até você clicar em Sair."
       rodape={
         <>
-          Perdeu o celular ou trocou de aparelho? Peça ao administrador do sistema para remover a verificação da sua conta.
+          Perdeu o celular do app autenticador? A verificação pode ser removida pelo SQL Editor do Supabase (passo a passo em docs/seguranca-login.md).
           <div className="mt-3">
             <Button type="button" variant="ghost" size="sm" onClick={sair} loading={saindo}>
               Sair e entrar com outra conta

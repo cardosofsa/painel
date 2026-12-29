@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { contaLiberada, podeAcessarRota, rotaEhLivre, type StatusConta } from "@/lib/acesso";
+import { contaLiberada, type StatusConta } from "@/lib/acesso";
 import { assinarAcesso, CABECALHO_ACESSO, COOKIE_ACESSO, lerAcesso, segredoAcesso, VALIDADE_ACESSO_MS } from "@/lib/acesso-cookie";
 import { COOKIE_OPERADOR, lerOperador, operadorPodeRota, telaInicialOperador } from "@/lib/operador-cookie";
 import { ROTA_MFA, destinoSeguro, ehOuComeca, precisaSegundoFator, rotaDeEntrada, rotaDeMfa, rotaExigeSegundoFator, rotaPublica } from "@/lib/rotas-auth";
@@ -217,13 +217,9 @@ export async function updateSession(request: NextRequest, csp: { nonce: string; 
       return redirecionarPara("/dashboard");
     }
 
-    if (rotaEhLivre(pathname) && perfil?.papel !== "master") {
-      return redirecionarPara("/dashboard");
-    }
-
-    if (!podeAcessarRota(perfil?.abas ?? [], pathname)) {
-      return redirecionarPara("/dashboard");
-    }
+    // Uso pessoal (2027): a conta dona enxerga todas as telas. A liberação por aba feita
+    // pelo antigo painel master deixou de existir; o que limita tela agora é só o turno
+    // de operador logo abaixo. Isolamento de dados continua no banco (RLS).
 
     // Operadores (11.8): o turno limita as telas; a loja pode exigir alguém operando.
     if (perfil?.papel !== "master") {

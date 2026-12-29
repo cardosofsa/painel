@@ -1,99 +1,87 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
-import { ArrowLeft, Calculator, CalendarDays, ShieldCheck } from "lucide-react";
 import { BotaoTema } from "@/components/layout/BotaoTema";
-import { LogoSertao } from "@/components/ui/LogoSertao";
-
-const DESTAQUES = [
-  { icone: Calculator, titulo: "Preço certo em cada canal", texto: "Taxas e faixas de comissão da Shopee e do Mercado Livre, com o lucro real de cada venda." },
-  { icone: CalendarDays, titulo: "Nada passa batido", texto: "Feriados do seu estado, datas que vendem e contas a pagar no mesmo calendário." },
-  { icone: ShieldCheck, titulo: "Seus dados, só seus", texto: "Cada conta isolada no banco, com backup e exportação quando quiser." },
-];
 
 /**
- * Casca das telas de autenticação (entrar, criar conta, recuperar senha, redefinir senha).
+ * Casca das telas de autenticação (entrar, código do app, recuperar e redefinir senha).
  *
- * Em tela grande, divide em duas: à esquerda a marca e o que o sistema resolve (quem chega
- * pelo login também está decidindo se fica), à direita o formulário. No celular, só o
- * formulário. O logo e o "Voltar ao início" levam à página inicial; o tema troca ali mesmo.
+ * Inspiração: telas de entrada de fintech (Mercury, Stripe). À esquerda, o formulário sem
+ * moldura, com bastante respiro; à direita (só em tela grande), um painel escuro com o
+ * brilho em gradiente e uma prévia abstrata do painel. Nada de número de verdade na prévia:
+ * é decoração, e a tela de login é pública.
  */
 export function CartaoAuth({ titulo, descricao, children, rodape }: { titulo: string; descricao?: string; children: ReactNode; rodape?: ReactNode }) {
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] bg-background">
-      {/* Faixa da marca: tokens `--marca-*`, escuros nos dois temas. Com `bg-accent` o
-          modo noturno virava um verde-limão com texto preto. */}
-      <aside className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-marca-fundo text-marca-texto p-10 xl:p-14">
-        <FundoMarca />
-        <Link href="/" className="relative flex items-center gap-2 w-fit rounded-md">
-          <span className="rounded-lg bg-marca-texto p-1">
-            <LogoSertao tamanho={32} prioridade />
-          </span>
-          <span className="font-semibold tracking-tight text-xl">Sertão</span>
-        </Link>
-        <div className="relative max-w-md">
-          <p className="text-3xl xl:text-4xl font-semibold tracking-tight leading-tight">
-            Saiba quanto cobrar, quanto tem e <span className="text-marca-sol">quanto lucra</span> de verdade.
-          </p>
-          <ul className="mt-9 space-y-5">
-            {DESTAQUES.map(({ icone: Icone, titulo: t, texto }) => (
-              <li key={t} className="flex items-start gap-3">
-                <span className="mt-0.5 rounded-lg bg-marca-realce border border-marca-borda w-9 h-9 flex items-center justify-center shrink-0 text-marca-sol">
-                  <Icone size={18} aria-hidden />
-                </span>
-                <span>
-                  <span className="block font-medium">{t}</span>
-                  <span className="block text-sm text-marca-texto-suave leading-relaxed">{texto}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <p className="relative text-xs text-marca-texto-suave">Gestão para quem vende online e no WhatsApp.</p>
-      </aside>
-
-      <main className="relative flex items-center justify-center px-4 pt-16 pb-8 lg:py-8">
-        <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-text-secondary hover:bg-surface-2 hover:text-text-primary"
-          >
-            <ArrowLeft size={16} aria-hidden /> Voltar ao início
-          </Link>
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] bg-surface-1">
+      <main className="relative flex flex-col px-6 sm:px-12 xl:px-20 py-8">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <span aria-hidden className="grid place-items-center w-8 h-8 rounded-lg bg-accent text-accent-on font-semibold shadow-elev-1">
+              S
+            </span>
+            <span className="font-semibold tracking-tight text-text-primary">Sertão</span>
+          </div>
           <BotaoTema />
         </div>
-        <div className="w-full max-w-sm">
-          <Link href="/" className="flex items-center gap-2 mb-6 w-fit rounded-md lg:hidden">
-            <LogoSertao tamanho={36} prioridade />
-            <span className="font-semibold tracking-tight text-text-primary text-lg">Sertão</span>
-          </Link>
 
-          <div className="bg-surface-1 border border-border rounded-xl shadow-elev-2 p-6 sm:p-7">
-            <h1 className="text-xl font-semibold tracking-tight text-text-primary mb-1">{titulo}</h1>
-            {descricao && <p className="text-sm text-text-secondary mb-5">{descricao}</p>}
-            {!descricao && <div className="mb-5" />}
-            {children}
+        <div className="flex-1 flex items-center">
+          <div className="w-full max-w-[380px] py-12">
+            <h1 className="text-[1.75rem] font-semibold tracking-[-0.02em] text-text-primary">{titulo}</h1>
+            {descricao ? <p className="mt-2 text-[0.9375rem] text-text-secondary leading-relaxed">{descricao}</p> : null}
+            <div className="mt-8 [&_input:not([type=checkbox])]:h-11 [&_input]:text-[0.9375rem] [&_button]:h-11 [&_label]:mb-4 [&_label]:block">{children}</div>
+            {rodape && <div className="mt-10 text-xs text-text-tertiary">{rodape}</div>}
           </div>
-
-          {rodape && <div className="text-center text-xs text-text-secondary mt-4">{rodape}</div>}
         </div>
+
+        <p className="text-xs text-text-tertiary">Acesso restrito ao dono da empresa.</p>
       </main>
+
+      <aside aria-hidden className="relative hidden lg:block overflow-hidden bg-marca-fundo m-3 rounded-2xl">
+        <Brilho />
+        <div className="relative h-full flex flex-col justify-between p-12 xl:p-16 text-marca-texto">
+          <div className="max-w-md">
+            <p className="text-sm font-medium text-marca-sol">Gestão da empresa · 2027</p>
+            <p className="mt-4 text-[2.5rem] leading-[1.1] font-semibold tracking-[-0.03em]">Resultado, caixa e operação. Em um lugar só.</p>
+          </div>
+          <PreviaPainel />
+        </div>
+      </aside>
     </div>
   );
 }
 
-/**
- * Fundo decorativo da faixa da marca: o sol do logo como brilho no canto e um relevo de
- * dunas embaixo. Tudo em `currentColor`/tokens, então segue o tema sozinho.
- */
-function FundoMarca() {
+/** Gradiente "líquido" de fundo: três manchas desfocadas em tons da marca. */
+function Brilho() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0">
-      <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-marca-sol opacity-[0.12] blur-3xl" />
-      <div className="absolute top-24 right-16 w-28 h-28 rounded-full border border-marca-sol opacity-25" />
-      <svg className="absolute bottom-0 left-0 w-full h-48 text-marca-realce" viewBox="0 0 600 200" preserveAspectRatio="none">
-        <path fill="currentColor" d="M0 140 C 120 90, 220 170, 340 120 S 520 80, 600 120 L600 200 L0 200 Z" opacity="0.9" />
-        <path fill="currentColor" d="M0 170 C 140 130, 260 200, 400 160 S 540 140, 600 160 L600 200 L0 200 Z" opacity="0.6" />
-      </svg>
+    <div className="pointer-events-none absolute inset-0">
+      <div className="absolute -top-40 -right-24 w-[34rem] h-[34rem] rounded-full bg-accent opacity-40 blur-[120px]" />
+      <div className="absolute top-1/3 -left-32 w-[28rem] h-[28rem] rounded-full bg-marca-sol opacity-20 blur-[120px]" />
+      <div className="absolute -bottom-40 right-10 w-[30rem] h-[30rem] rounded-full opacity-20 blur-[140px]" style={{ background: "var(--grafico-2)" }} />
+      <div
+        className="absolute inset-0 opacity-[0.07]"
+        style={{ backgroundImage: "linear-gradient(var(--marca-texto) 1px, transparent 1px), linear-gradient(90deg, var(--marca-texto) 1px, transparent 1px)", backgroundSize: "48px 48px" }}
+      />
+    </div>
+  );
+}
+
+/** Prévia abstrata (sem dados): três indicadores e um gráfico de barras em vidro fosco. */
+function PreviaPainel() {
+  const barras = [38, 52, 44, 61, 57, 70, 64, 78, 72, 86, 80, 92];
+  return (
+    <div className="rounded-xl border border-marca-borda bg-marca-realce/70 backdrop-blur-md p-6 shadow-elev-3 max-w-xl">
+      <div className="grid grid-cols-3 gap-4">
+        {["Faturamento", "Lucro líquido", "Margem"].map((r) => (
+          <div key={r}>
+            <div className="text-xs text-marca-texto-suave">{r}</div>
+            <div className="mt-2 h-5 w-24 rounded bg-marca-texto/15" />
+          </div>
+        ))}
+      </div>
+      <div className="mt-6 flex items-end gap-2 h-32">
+        {barras.map((h, i) => (
+          <div key={i} className="flex-1 rounded-t bg-gradient-to-t from-accent/50 to-marca-sol/80" style={{ height: `${h}%` }} />
+        ))}
+      </div>
     </div>
   );
 }

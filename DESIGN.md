@@ -9,9 +9,16 @@ elevação e movimento.
 
 ## Princípio
 
+Desde a renovação de 2027, o Sertão é um sistema de **uso pessoal** do dono da empresa, com a
+cara de um relatório de resultados de empresa de capital aberto: marinho institucional,
+cinza frio, números em fonte monoespaçada, tabelas com zebra e cabeçalho forte, indicadores
+com rótulo, número grande e a régua embaixo (meta, comparação). Referências: sistemas de
+design corporativos com tokens por papel (ex.: IBM Carbon) e a ordem clássica de dashboard
+financeiro: indicadores-chave → tendência → detalhamento → tabelas.
+
 Painel de trabalho, não vitrine: denso, legível, sem decoração que não carregue informação.
-A cor tem significado — accent marca ação e destaque, verde e vermelho marcam resultado
-financeiro. Fora isso, cinza.
+A cor tem significado — o marinho marca ação e destaque, verde e vermelho marcam resultado
+financeiro, o dourado (`--marca-sol`) só marca o item ativo do menu. Fora isso, cinza.
 
 **Nada de cor solta em `className`.** Use as utilitárias derivadas dos tokens
 (`bg-surface-1`, `text-text-secondary`, `border-border`, `text-accent`). O projeto cumpre
@@ -30,19 +37,20 @@ próprios, pelos motivos abaixo.
 
 | Token | Claro | Escuro | Uso |
 | --- | --- | --- | --- |
-| `--background` | `#fafafa` | `#0a0a0c` | fundo da página |
-| `--surface-1` | `#ffffff` | `#18181b` | cards, modais, barras |
-| `--surface-2` | `#f4f4f5` | `#232326` | hover de linha, skeleton, cabeçalho de tabela |
-| `--surface-3` | `#e4e4e7` | `#2e2e33` | divisória forte |
-| `--border` | `#d9d9de` | `#35353c` | contorno padrão |
-| `--border-forte` | `#c2c2c9` | `#47474f` | contorno em hover, cursor de gráfico |
-| `--text-primary` | `#18181b` | `#f4f4f5` | texto principal, números |
-| `--text-secondary` | `#52525b` | `#b4b4bd` | rótulo, apoio, legenda de gráfico |
-| `--text-tertiary` | `#6b6b74` | `#8a8a94` | cabeçalho de tabela, eyebrow, estado vazio |
-| `--accent` | `#3b4d1f` | `#8fae55` | oliva: ação primária, série única de gráfico |
-| `--accent-soft` | `#e8ede0` | `#232b18` | fundo de chip e aba ativa |
-| `--positive` | `#15803d` | `#4ade80` | lucro, entrada, status OK |
-| `--negative` | `#dc2626` | `#f87171` | prejuízo, saída, vencido |
+| `--background` | `#f3f5f8` | `#0a1019` | fundo da página |
+| `--surface-1` | `#ffffff` | `#121a25` | cards, modais, barras |
+| `--surface-2` | `#eef1f5` | `#1a2430` | hover de linha, zebra, skeleton, cabeçalho de tabela |
+| `--surface-3` | `#dfe4eb` | `#232f3e` | divisória forte, trilho de barra de progresso |
+| `--border` | `#d3d9e2` | `#2b3747` | contorno padrão |
+| `--border-forte` | `#b5bfcc` | `#3c4a5d` | contorno em hover, base do cabeçalho de tabela |
+| `--text-primary` | `#0f1b2d` | `#eef2f7` | texto principal, números |
+| `--text-secondary` | `#3e4a5c` | `#b3bfcd` | rótulo, apoio, legenda de gráfico |
+| `--text-tertiary` | `#5a6678` | `#8b98aa` | eyebrow, estado vazio |
+| `--accent` | `#133f78` | `#74a6e6` | marinho: ação primária, série única de gráfico |
+| `--accent-soft` | `#e4ecf7` | `#15263c` | fundo de chip e aba ativa |
+| `--positive` | `#0f7a3d` | `#4ade80` | lucro, entrada, status OK |
+| `--negative` | `#c42b2b` | `#f87171` | prejuízo, saída, vencido |
+| `--marca-*` | marinho `#0c1e38` | `#08131f` | barra lateral e lateral do login (escura nos dois temas) |
 
 **Contraste é requisito, não gosto.** `--text-tertiary` já esteve em `#a1a1aa`, que dá
 2,56:1 sobre branco — reprovado no WCAG AA até para texto grande — enquanto pintava

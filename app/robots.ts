@@ -1,11 +1,6 @@
 import type { MetadataRoute } from "next";
-import { urlDoSite } from "@/lib/site";
 
-/** Só as páginas públicas interessam aos buscadores; o painel exige login de qualquer jeito. */
+/** Sistema de uso pessoal: só a vitrine do catálogo pode aparecer em buscador. */
 export default function robots(): MetadataRoute.Robots {
-  const base = urlDoSite();
-  return {
-    rules: { userAgent: "*", allow: ["/", "/termos", "/privacidade", "/vitrine/"], disallow: ["/api/", "/dashboard", "/auth/"] },
-    sitemap: base ? `${base}/sitemap.xml` : undefined,
-  };
+  return { rules: { userAgent: "*", allow: ["/vitrine/"], disallow: ["/"] } };
 }
