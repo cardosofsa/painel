@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { toast } from "sonner";
-import { ArrowLeft, ExternalLink, Link2, RefreshCw, Search } from "lucide-react";
+import { ArrowLeft, ExternalLink, Link2, ListPlus, RefreshCw, Search } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -19,6 +19,7 @@ import { executarComToast } from "@/lib/acao-cliente";
 import type { AbaMapeamento } from "@/lib/marketplace/anuncios-mapeamento";
 import { desmapearAnuncio, detectarAnuncios } from "../mapeamento-actions";
 import { MapearAnuncioModal } from "./MapearAnuncioModal";
+import { CadastroLoteModal } from "./CadastroLoteModal";
 
 export type PlataformaMapeamento = "shopee" | "mercadolivre";
 export interface LojaMapeamento {
@@ -64,6 +65,7 @@ export function MapeamentoClient({
   const lista = useListaNaUrl({ ...filtro, plataforma });
   const [pending, startTransition] = useTransition();
   const [mapeando, setMapeando] = useState<AnuncioLinha | null>(null);
+  const [lote, setLote] = useState(false);
   const atuais = lista.atuais;
 
   function detectar() {
@@ -129,6 +131,9 @@ export function MapeamentoClient({
         actions={
           <>
             {voltar}
+            <Button variant="secondary" onClick={() => setLote(true)}>
+              <ListPlus size={14} /> Cadastrar pelos anúncios
+            </Button>
             <Button variant="primary" onClick={detectar} loading={pending}>
               <RefreshCw size={14} /> Detectar anúncios
             </Button>
@@ -263,6 +268,7 @@ export function MapeamentoClient({
       </Card>
 
       {mapeando && <MapearAnuncioModal key={mapeando.id} anuncio={mapeando} onClose={() => setMapeando(null)} />}
+      {lote && <CadastroLoteModal onClose={() => setLote(false)} />}
     </>
   );
 }
