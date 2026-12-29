@@ -155,17 +155,16 @@ export async function cadastrarPelosAnuncios(texto: string, simular: boolean) {
               categorias.set(base.categoria.toLowerCase(), categoriaId);
             }
           }
+          const imagem = comAnuncio.flatMap((c) => c.anuncios).find((a) => a.imagem_url)?.imagem_url ?? null;
           const precoPai = precoBase(comAnuncio.flatMap((c) => c.anuncios.map((a) => ({ quantidade: c.l.quantidade, preco: a.preco_atual != null ? Number(a.preco_atual) : null }))));
           const { data: novo, error: eNovo } = await supabase
             .from("produtos")
-            .insert({ sku: base.skuBase, nome: base.nome, custo_base: base.custo, preco_venda: precoPai, estoque: 0, categoria_id: categoriaId, ativo: true, tipo: "produto" })
+            .insert({ sku: base.skuBase, nome: base.nome, custo_base: base.custo, preco_venda: precoPai, estoque: 0, categoria_id: categoriaId, ativo: true, tipo: "produto", imagem_url: imagem })
             .select("id")
             .single();
           if (eNovo) lancarErroSupabase(eNovo);
           paiId = (novo as { id: string }).id;
           usados.add(base.skuBase.toLowerCase());
-          const imagem = comAnuncio.flatMap((c) => c.anuncios).find((a) => a.imagem_url)?.imagem_url;
-          if (imagem) await supabase.from("produto_imagens").insert({ produto_id: paiId, url: imagem, ordem: 0 });
         }
 
         // 2) Variações: a RPC grava a lista inteira (remove o que não vier), então vão as antigas junto.
@@ -231,4 +230,39 @@ async function zerarEEntrar(supabase: Cliente, produtoId: string, saldo: number 
     p_motivo: "Saldo inicial pelo estoque atual da Shopee (cadastro pelos anúncios)",
   });
   if (eMov) lancarErroSupabase(eMov);
+}
+
+/**
+ * "Usar fotos dos anúncios": produto (sem variação) sem foto ganha a foto de um anúncio vinculado
+ * a ele ou a uma variação dele. A vitrine, o PDV e o catálogo leem `produtos.imagem_url`; as
+ * variações herdam a do pai (0084). Não troca foto que já existe.
+ */
+export async function preencherFotosPelosAnuncios() {
+  return comResultado(async (): Promise<{ atualizados: number }> => {
+    const supabase = await createClient();
+    const [prodRes, anRes] = await Promise.all([
+      supabase.from("produtos").select("id, produto_pai_id, imagem_url"),
+      supabase.from("marketplace_anuncios").select("produto_id, imagem_url").not("produto_id", "is", null).not("imagem_url", "is", null),
+    ]);
+    if (prodRes.error) lancarErroSupabase(prodRes.error);
+    if (anRes.error) lancarErroSupabase(anRes.error);
+    const prods = (prodRes.data ?? []) as { id: string; produto_pai_id: string | null; imagem_url: string | null }[];
+    const paiDe = new Map(prods.map((p) => [p.id, p.produto_pai_id ?? p.id]));
+    const foto = new Map<string, string>();
+    for (const a of (anRes.data ?? []) as { produto_id: string; imagem_url: string }[]) {
+      const alvo = paiDe.get(a.produto_id);
+      if (alvo && !foto.has(alvo) && /^https:\/\/[^/]*susercontent\.com\//.test(a.imagem_url)) foto.set(alvo, a.imagem_url);
+    }
+    let atualizados = 0;
+    for (const p of prods) {
+      if (p.produto_pai_id || p.imagem_url) continue;
+      const url = foto.get(p.id);
+      if (!url) continue;
+      const { error } = await supabase.from("produtos").update({ imagem_url: url }).eq("id", p.id).is("imagem_url", null);
+      if (error) lancarErroSupabase(error);
+      atualizados++;
+    }
+    for (const c of ["/produtos", "/pdv", "/catalogo", "/estoque"]) revalidatePath(c);
+    return { atualizados };
+  });
 }

@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { toast } from "sonner";
-import { ArrowLeft, ExternalLink, Link2, ListPlus, RefreshCw, Search } from "lucide-react";
+import { ArrowLeft, ExternalLink, ImageIcon, Link2, ListPlus, RefreshCw, Search } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -20,6 +20,7 @@ import type { AbaMapeamento } from "@/lib/marketplace/anuncios-mapeamento";
 import { desmapearAnuncio, detectarAnuncios } from "../mapeamento-actions";
 import { MapearAnuncioModal } from "./MapearAnuncioModal";
 import { CadastroLoteModal } from "./CadastroLoteModal";
+import { preencherFotosPelosAnuncios } from "../lote-actions";
 
 export type PlataformaMapeamento = "shopee" | "mercadolivre";
 export interface LojaMapeamento {
@@ -78,6 +79,13 @@ export function MapeamentoClient({
     });
   }
 
+  function usarFotos() {
+    startTransition(async () => {
+      const r = await executarComToast(preencherFotosPelosAnuncios(), { erro: "Erro ao copiar as fotos" });
+      if (r.ok) toast.success(r.dado.atualizados ? `${r.dado.atualizados} produto(s) ganharam a foto do anúncio.` : "Todos os produtos vinculados já têm foto.");
+    });
+  }
+
   function desmapear(a: AnuncioLinha) {
     startTransition(async () => {
       const r = await executarComToast(desmapearAnuncio(a.id), { sucesso: "Vínculo removido", erro: "Erro ao remover o vínculo" });
@@ -131,6 +139,9 @@ export function MapeamentoClient({
         actions={
           <>
             {voltar}
+            <Button variant="secondary" onClick={usarFotos} disabled={pending}>
+              <ImageIcon size={14} /> Usar fotos dos anúncios
+            </Button>
             <Button variant="secondary" onClick={() => setLote(true)}>
               <ListPlus size={14} /> Cadastrar pelos anúncios
             </Button>
