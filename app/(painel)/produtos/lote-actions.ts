@@ -251,7 +251,7 @@ export async function preencherFotosPelosAnuncios() {
     const foto = new Map<string, string>();
     for (const a of (anRes.data ?? []) as { produto_id: string; imagem_url: string }[]) {
       const alvo = paiDe.get(a.produto_id);
-      if (alvo && !foto.has(alvo) && /^https:\/\/[^/]*susercontent\.com\//.test(a.imagem_url)) foto.set(alvo, a.imagem_url);
+      if (alvo && !foto.has(alvo) && /^https:\/\/([a-z0-9-]+\.)*(susercontent\.com|shopee\.com\.br|mlstatic\.com)\//i.test(a.imagem_url)) foto.set(alvo, a.imagem_url);
     }
     let atualizados = 0;
     for (const p of prods) {
