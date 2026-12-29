@@ -8,7 +8,7 @@ export function SairButton() {
   const router = useRouter();
 
   async function sair() {
-    await createClient().auth.signOut();
+    await createClient().auth.signOut({ scope: "local" });
     router.push("/");
     router.refresh();
   }

@@ -21,44 +21,44 @@
    ============================================================ */
 
 :root {
-  --background: #f3f5f8;
+  --background: #f9f9fb;
   --surface-1: #ffffff;
-  --surface-2: #eef1f5;
-  --surface-3: #dfe4eb;
-  --border: #d3d9e2;
-  --border-forte: #b5bfcc;
+  --surface-2: #f3f3f6;
+  --surface-3: #e7e7ed;
+  --border: #e2e2e9;
+  --border-forte: #c8c8d3;
 
-  --text-primary: #0f1b2d;
-  --text-secondary: #3e4a5c;
+  --text-primary: #15151c;
+  --text-secondary: #4a4a57;
   /* Terciário precisa passar 4,5:1 também sobre `--surface-2` (linha em hover). */
-  --text-tertiary: #5a6678;
+  --text-tertiary: #676775;
 
-  /* Azul-marinho institucional (2027): a cor de relatório de resultados e de RI. */
-  --accent: #133f78;
-  --accent-hover: #0d3060;
-  --accent-soft: #e4ecf7;
+  /* Índigo (2027), na linha das fintechs (Mercury, Stripe): um único acento, usado com
+     parcimônia em ação e destaque. */
+  --accent: #4b53d3;
+  --accent-hover: #3c43b5;
+  --accent-soft: #eef0fd;
   --accent-on: #ffffff;
 
-  /* Faixa da marca: barra lateral e lateral do login. Marinho profundo nos dois temas,
-     com um dourado discreto para o realce (selo de item ativo). */
-  --marca-fundo: #0c1e38;
-  --marca-realce: #17335b;
-  --marca-borda: #23426d;
-  --marca-texto: #f2f5fa;
-  --marca-texto-suave: #b4c2d6;
-  --marca-sol: #d6a940;
+  /* Faixa da marca: lateral do login. Preto-índigo nos dois temas, realce lavanda. */
+  --marca-fundo: #111118;
+  --marca-realce: #1c1c27;
+  --marca-borda: #2b2b3b;
+  --marca-texto: #f3f3f8;
+  --marca-texto-suave: #b7b7c9;
+  --marca-sol: #b3b9ff;
 
-  --positive: #0f7a3d;
-  --positive-soft: #ebf7ef;
-  --negative: #c42b2b;
-  --negative-soft: #fcefef;
+  --positive: #157a46;
+  --positive-soft: #ecf7f0;
+  --negative: #c4323a;
+  --negative-soft: #fcf0f1;
 
-  --radius: 0.375rem;
+  --radius: 0.5rem;
 
   /* Elevação. Nível 1 = card e botão, 2 = popover, 3 = modal. */
-  --sombra-1: 0 1px 2px 0 rgb(15 27 45 / 0.06);
-  --sombra-2: 0 4px 12px -2px rgb(15 27 45 / 0.1), 0 2px 4px -2px rgb(15 27 45 / 0.06);
-  --sombra-3: 0 16px 40px -8px rgb(15 27 45 / 0.18), 0 4px 12px -4px rgb(15 27 45 / 0.1);
+  --sombra-1: 0 1px 2px 0 rgb(20 20 35 / 0.06);
+  --sombra-2: 0 4px 12px -2px rgb(20 20 35 / 0.1), 0 2px 4px -2px rgb(20 20 35 / 0.06);
+  --sombra-3: 0 16px 40px -8px rgb(20 20 35 / 0.18), 0 4px 12px -4px rgb(20 20 35 / 0.1);
 
   /* Movimento. Antes havia 150ms (padrão do Tailwind), 200ms e 180ms convivendo sem
      critério; agora são dois valores e uma curva só. */
@@ -84,37 +84,37 @@
   --grafico-2: #bf7c00;
   --grafico-3: #7d5ec4;
   --grafico-4: #6f9a30;
-  --grafico-grade: #e6eaf0;
+  --grafico-grade: #ececf1;
 }
 
 :root[data-theme="dark"] {
-  --background: #0a1019;
-  --surface-1: #121a25;
-  --surface-2: #1a2430;
-  --surface-3: #232f3e;
-  --border: #2b3747;
-  --border-forte: #3c4a5d;
+  --background: #0e0e13;
+  --surface-1: #16161d;
+  --surface-2: #1e1e27;
+  --surface-3: #282832;
+  --border: #2a2a35;
+  --border-forte: #3c3c4b;
 
-  --text-primary: #eef2f7;
-  --text-secondary: #b3bfcd;
-  --text-tertiary: #8b98aa;
+  --text-primary: #ededf3;
+  --text-secondary: #b4b4c3;
+  --text-tertiary: #8d8d9e;
 
-  --accent: #74a6e6;
-  --accent-hover: #8fb8ee;
-  --accent-soft: #15263c;
-  --accent-on: #0a1019;
+  --accent: #8f97ff;
+  --accent-hover: #a6acff;
+  --accent-soft: #1f2142;
+  --accent-on: #0e0e13;
 
-  --marca-fundo: #08131f;
-  --marca-realce: #13243a;
-  --marca-borda: #1d3350;
-  --marca-texto: #eef2f7;
-  --marca-texto-suave: #a9b7ca;
-  --marca-sol: #dcb04e;
+  --marca-fundo: #0b0b10;
+  --marca-realce: #17171f;
+  --marca-borda: #24242f;
+  --marca-texto: #ededf3;
+  --marca-texto-suave: #a9a9bc;
+  --marca-sol: #b3b9ff;
 
   --positive: #4ade80;
-  --positive-soft: #10281b;
+  --positive-soft: #11261b;
   --negative: #f87171;
-  --negative-soft: #2d1618;
+  --negative-soft: #2c1619;
 
   /* No escuro a sombra preta some no fundo preto. A elevação vem de um halo claro na
      borda superior, que é como o olho lê "isto está mais perto". */
@@ -126,7 +126,7 @@
   --grafico-2: #bd8420;
   --grafico-3: #9b7fd4;
   --grafico-4: #7d9c45;
-  --grafico-grade: #222d3a;
+  --grafico-grade: #24242e;
 }
 
 @theme inline {
@@ -161,7 +161,9 @@
   --font-sans: var(--font-geist);
   /* Monoespaçada de verdade: é ela que alinha as colunas de R$, SKU e data nas tabelas.
      Antes apontava para a --font-geist proporcional, e todo `font-mono` era decorativo. */
-  --font-mono: var(--font-geist-mono);
+  /* 2027: números na fonte da interface com algarismos tabulares (padrão Stripe/Mercury).
+     Os dígitos continuam alinhados em coluna, sem a cara de terminal da monoespaçada. */
+  --font-mono: var(--font-geist);
 
   --radius-DEFAULT: var(--radius);
 
@@ -188,6 +190,8 @@ body {
 .tabular,
 .font-mono {
   font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.01em;
 }
 
 ::selection {

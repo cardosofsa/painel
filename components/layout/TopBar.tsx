@@ -58,7 +58,8 @@ export function TopBar({
     navigator.serviceWorker?.controller?.postMessage({ tipo: "limpar" });
     // Encerra o turno do operador junto (11.8).
     await sairOperador().catch(() => undefined);
-    await supabase.auth.signOut();
+    // Só este aparelho: sair aqui não pode derrubar a sessão (e o código já dado) dos outros.
+    await supabase.auth.signOut({ scope: "local" });
     router.push("/login");
     router.refresh();
   }

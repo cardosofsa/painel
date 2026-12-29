@@ -53,11 +53,11 @@ export const NAV_ITEMS: { id: AbaId; href: string; label: string; icon: IconeNav
  * resultado primeiro, operação depois. Puramente de apresentação.
  *
  * Fora do menu (as telas continuam existindo pela URL e voltam com uma linha aqui):
- * `clientes` e `vixe`. `configuracoes` é desenhado à parte, sempre por último.
+ * `clientes`, `vixe` e `anuncio`. `configuracoes` é desenhado à parte, sempre por último.
  */
 export const GRUPOS_NAV: { label: string | null; itens: AbaId[] }[] = [
   { label: "Resultado", itens: ["dashboard", "lucro", "financeiro"] },
   { label: "Vendas", itens: ["vendas", "pdv", "catalogo"] },
-  { label: "Produtos", itens: ["produtos", "precificacao", "anuncio", "estoque"] },
+  { label: "Produtos", itens: ["produtos", "precificacao", "estoque"] },
   { label: "Compras", itens: ["compras", "fornecedores"] },
 ];

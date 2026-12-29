@@ -1,4 +1,5 @@
 export const ABAS_LUCRO = [
+  { value: "mes", label: "Visão do mês" },
   { value: "dia", label: "Dia" },
   { value: "produtos", label: "Produtos" },
   { value: "dre", label: "DRE" },

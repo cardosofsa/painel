@@ -51,15 +51,15 @@ export function Sidebar({ abas, abasOperador = null }: { abas: string[]; /** 11.
   const classeItem = (ativo: boolean) =>
     `relative flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors duration-[--duracao-rapida] ${recolhida ? "justify-center px-0" : ""} ${
       ativo
-        ? "bg-marca-realce text-marca-texto font-medium before:absolute before:left-0 before:top-1.5 before:bottom-1.5 before:w-0.5 before:rounded-full before:bg-marca-sol"
-        : "text-marca-texto-suave hover:bg-marca-realce/60 hover:text-marca-texto"
+        ? "bg-surface-1 text-text-primary font-medium shadow-elev-1 ring-1 ring-border [&>svg]:text-accent"
+        : "text-text-secondary hover:bg-surface-3/60 hover:text-text-primary"
     }`;
 
   return (
     <>
       {aberta && <div className="fixed inset-0 bg-black/40 z-30 md:hidden print:hidden" onClick={fechar} />}
       <aside
-        className={`print:hidden shrink-0 bg-marca-fundo text-marca-texto border-r border-marca-borda flex flex-col h-screen fixed md:sticky top-0 left-0 z-40 md:z-auto transition-transform md:transition-[width] duration-200 w-[236px] ${
+        className={`print:hidden shrink-0 bg-surface-2 text-text-primary border-r border-border flex flex-col h-screen fixed md:sticky top-0 left-0 z-40 md:z-auto transition-transform md:transition-[width] duration-200 w-[236px] ${
           recolhida ? "md:w-16" : "md:w-[236px]"
         } ${aberta ? "translate-x-0" : "-translate-x-full"} md:translate-x-0`}
       >
@@ -67,15 +67,15 @@ export function Sidebar({ abas, abasOperador = null }: { abas: string[]; /** 11.
           href="/dashboard"
           onClick={fechar}
           title={recolhida ? "Visão geral" : undefined}
-          className={`h-14 flex items-center gap-2.5 min-w-0 border-b border-marca-borda ${recolhida ? "justify-center px-2" : "px-5"}`}
+          className={`h-14 flex items-center gap-2.5 min-w-0 ${recolhida ? "justify-center px-2" : "px-5"}`}
         >
-          <span aria-hidden className="grid place-items-center w-7 h-7 shrink-0 rounded-md border border-marca-sol/60 text-marca-sol text-sm font-semibold tracking-tight">
+          <span aria-hidden className="grid place-items-center w-7 h-7 shrink-0 rounded-lg bg-accent text-accent-on text-sm font-semibold tracking-tight shadow-elev-1">
             S
           </span>
           {!recolhida && (
             <span className="min-w-0 leading-tight">
               <span className="block font-semibold tracking-tight text-sm truncate">Sertão</span>
-              <span className="block text-xs text-marca-texto-suave truncate">Gestão da empresa</span>
+              <span className="block text-xs text-text-tertiary truncate">Gestão da empresa</span>
             </span>
           )}
         </Link>
@@ -84,7 +84,7 @@ export function Sidebar({ abas, abasOperador = null }: { abas: string[]; /** 11.
           {grupos.map((grupo) => (
             <div key={grupo.label ?? "sem-titulo"} className="pb-1">
               {!recolhida && grupo.label && (
-                <div className="px-3 pt-3 pb-1.5 text-xs font-medium uppercase tracking-wider text-marca-texto-suave truncate">{grupo.label}</div>
+                <div className="px-3 pt-3 pb-1.5 text-xs font-medium text-text-tertiary truncate">{grupo.label}</div>
               )}
               {grupo.itens.map((item) => {
                 const ativo = pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -100,7 +100,7 @@ export function Sidebar({ abas, abasOperador = null }: { abas: string[]; /** 11.
           ))}
         </nav>
 
-        <div className="px-3 py-2 border-t border-marca-borda space-y-0.5">
+        <div className="px-3 py-2 border-t border-border space-y-0.5">
           <Link
             href="/configuracoes"
             onClick={fechar}
@@ -116,7 +116,7 @@ export function Sidebar({ abas, abasOperador = null }: { abas: string[]; /** 11.
             aria-label={recolhida ? "Expandir menu" : "Recolher menu"}
             aria-expanded={!recolhida}
             title={recolhida ? "Expandir menu" : undefined}
-            className={`hidden md:flex w-full items-center gap-2.5 px-3 py-2 rounded-md text-xs text-marca-texto-suave hover:text-marca-texto hover:bg-marca-realce/60 ${recolhida ? "justify-center px-0" : ""}`}
+            className={`hidden md:flex w-full items-center gap-2.5 px-3 py-2 rounded-md text-xs text-text-tertiary hover:text-text-primary hover:bg-surface-3/60 ${recolhida ? "justify-center px-0" : ""}`}
           >
             {recolhida ? <ChevronsRight size={14} /> : <ChevronsLeft size={14} />}
             {!recolhida && "Recolher menu"}

@@ -42,7 +42,7 @@ export function Card({
   return (
     <div
       ref={ref}
-      className={`rounded-lg bg-surface-1 border border-border ${ELEVACOES[elevacao]} ${PADDINGS[padding]} ${className}`}
+      className={`rounded-xl bg-surface-1 border border-border ${ELEVACOES[elevacao]} ${PADDINGS[padding]} ${className}`}
     >
       {children}
     </div>

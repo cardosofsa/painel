@@ -191,7 +191,9 @@ export function PrecificacaoClient({
   return (
     <>
       <PageHeader
-        title="Calculadora de Precificação"
+        eyebrow="Preço com margem garantida"
+        title="Precificação"
+        descricao="Preço, margem, lucro por venda, preço mínimo e desconto máximo por canal."
         actions={
           <>
             <Button variant="secondary" size="sm" onClick={() => setAnalisando(true)} disabled={anunciosLoja.length === 0} title={anunciosLoja.length === 0 ? "Conecte e sincronize uma loja para analisar os anúncios" : undefined}>
