@@ -22,7 +22,7 @@ export const dynamic = "force-dynamic";
  * PÚBLICO e sem dado de conta: booleanos de presença das variáveis, se o banco respondeu e
  * a idade agregada da sincronização mais antiga. 200 quando o banco responde; 503 quando não.
  *
- * - Banco: `planos_publicos()` (0068) pela chave ANÔNIMA, a mesma consulta barata da landing.
+ * - Banco: `planos_publicos()` (0068) pela chave ANÔNIMA, consulta barata e pública.
  * - Sincronização: com a service key (sem RLS), só `user_id`/datas das conexões e das contas
  *   ativas, para calcular UM número. Nenhum id sai daqui.
  * Cada consulta tem tempo limite curto; a resposta nunca vai para cache.

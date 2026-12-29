@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { LogOut, Settings, Menu, UserRound, BadgeCheck, ArrowUpCircle } from "lucide-react";
+import { LogOut, Settings, Menu, UserRound } from "lucide-react";
 import Link from "next/link";
 import { sairOperador } from "@/app/(painel)/operador/actions";
 import { BotaoTema } from "./BotaoTema";
@@ -18,7 +18,6 @@ export function TopBar({
   mensagens = [],
   verVixe = false,
   abas = [],
-  plano = null,
   operador = null,
   exigeOperador = false,
 }: {
@@ -30,8 +29,6 @@ export function TopBar({
   verVixe?: boolean;
   /** Abas que a pessoa (ou o operador) pode abrir: a busca Ctrl+K só mostra essas. */
   abas?: string[];
-  /** Selo do plano ("Plano Pro" / "Teste · Pro") e se há plano acima; null = sem plano (master ou sem 0057). */
-  plano?: { rotulo: string; upgrade: boolean } | null;
   /** 11.8: quem está operando (turno). */
   operador?: string | null;
   exigeOperador?: boolean;
@@ -62,8 +59,7 @@ export function TopBar({
     // Encerra o turno do operador junto (11.8).
     await sairOperador().catch(() => undefined);
     await supabase.auth.signOut();
-    // Saiu: volta para a página inicial (não para o login).
-    router.push("/");
+    router.push("/login");
     router.refresh();
   }
 
@@ -79,36 +75,11 @@ export function TopBar({
         <Menu size={18} />
       </button>
 
-      {/* Esquerda e direita com a mesma base (flex-1 basis-0): o nome fica no centro de verdade. */}
-      <div className="flex-1 basis-0 min-w-0 flex items-center gap-2">
-        {plano && (
-          <>
-            <Link
-              href="/configuracoes?aba=plano"
-              title="Ver o plano"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-xs font-medium text-text-secondary hover:bg-surface-2 hover:text-text-primary whitespace-nowrap"
-            >
-              <BadgeCheck size={13} className="text-accent" /> {plano.rotulo}
-            </Link>
-            {plano.upgrade && (
-              <Link
-                href="/configuracoes?aba=plano"
-                aria-label="Fazer upgrade"
-                className="inline-flex items-center gap-1 rounded-full bg-accent px-2 sm:px-2.5 py-1 text-xs font-medium text-accent-on hover:bg-accent-hover whitespace-nowrap"
-              >
-                {/* No celular só o ícone: o selo + o texto não cabem na metade da barra. */}
-                <ArrowUpCircle size={13} /> <span className="hidden sm:inline">Fazer upgrade</span>
-              </Link>
-            )}
-          </>
-        )}
+      <div className="flex-1 min-w-0 flex items-center gap-2">
+        {nomeNegocio && <span className="truncate text-sm font-semibold tracking-tight text-text-primary">{nomeNegocio}</span>}
       </div>
 
-      {/* Sem nome de negócio cadastrado, nada aparece — "Sertão" no lugar soava como se o
-          sistema estivesse falando o próprio nome de volta pro dono. */}
-      {nomeNegocio && <div className="hidden md:block max-w-[30%] truncate text-sm font-semibold text-text-primary text-center">{nomeNegocio}</div>}
-
-      <div className="flex-1 basis-0 min-w-0 flex items-center justify-end gap-4">
+      <div className="shrink-0 flex items-center justify-end gap-3 sm:gap-4">
         {(operador || exigeOperador) && (
           <Link
             href="/operador"
@@ -136,7 +107,7 @@ export function TopBar({
             <div className="absolute right-0 mt-2 w-56 bg-surface-1 border border-border rounded-md shadow-elev-2 py-1 text-sm">
               <div className="px-3 py-2 border-b border-border">
                 <div className="text-text-primary font-medium truncate">{email ?? "Usuário"}</div>
-                <div className="text-text-tertiary text-xs">Conta Supabase</div>
+                <div className="text-text-tertiary text-xs">Conta do dono</div>
               </div>
               <Link
                 href="/configuracoes"

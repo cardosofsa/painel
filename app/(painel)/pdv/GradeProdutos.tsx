@@ -103,7 +103,7 @@ export function GradeProdutos({
     <div>
       <form onSubmit={aoSubmeterBusca} className="flex flex-wrap gap-2 mb-3">
         <div className="relative flex-1 min-w-48">
-          <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-text-tertiary" />
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-tertiary" />
           <input
             ref={buscaRef}
             value={busca}
@@ -117,14 +117,14 @@ export function GradeProdutos({
             placeholder="Buscar por nome, SKU ou código de barras…"
             aria-keyshortcuts="F2"
             autoFocus
-            className="w-full h-9 pl-8 pr-3 bg-surface-1 border border-border rounded-md text-sm text-text-primary outline-none focus:border-accent"
+            className="w-full h-11 pl-9 pr-3 bg-surface-1 border border-border-forte rounded-md text-base text-text-primary shadow-elev-1 outline-none focus:border-accent"
           />
         </div>
         {temCamera && (
           <button
             type="button"
             onClick={() => setCameraAberta(true)}
-            className="h-9 w-9 shrink-0 rounded-md border border-border bg-surface-1 text-text-secondary hover:text-text-primary hover:border-accent flex items-center justify-center transition-colors"
+            className="h-11 w-11 shrink-0 rounded-md border border-border-forte bg-surface-1 text-text-secondary hover:text-text-primary hover:border-accent flex items-center justify-center transition-colors"
             aria-label="Ler código de barras pela câmera"
             title="Ler código de barras pela câmera"
           >
@@ -163,8 +163,8 @@ export function GradeProdutos({
                 key={card.chave}
                 onClick={() => aoClicarCard(card)}
                 disabled={esgotado}
-                className={`relative text-left rounded-lg bg-surface-1 border border-border overflow-hidden transition-colors ${
-                  esgotado ? "opacity-50 cursor-not-allowed" : "hover:border-accent"
+                className={`relative text-left rounded-lg bg-surface-1 border border-border shadow-elev-1 overflow-hidden transition-[border-color,box-shadow] duration-[--duracao-rapida] ${
+                  esgotado ? "opacity-50 cursor-not-allowed" : "hover:border-accent hover:shadow-elev-2"
                 }`}
               >
                 {noCarrinho > 0 && (
@@ -181,7 +181,7 @@ export function GradeProdutos({
                 </div>
                 <div className="p-2.5">
                   <div className="text-sm text-text-primary font-medium leading-snug mb-1 line-clamp-2">{card.nome}</div>
-                  <div className="font-mono text-accent font-semibold text-sm">
+                  <div className="font-mono text-text-primary font-semibold text-base">
                     {card.precoMin === card.precoMax
                       ? formatBRL(card.precoMin)
                       : `a partir de ${formatBRL(card.precoMin)}`}

@@ -1,21 +1,18 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
-import { ArrowLeft, Calculator, CalendarDays, ShieldCheck } from "lucide-react";
+import { Boxes, ChartNoAxesCombined, Wallet } from "lucide-react";
 import { BotaoTema } from "@/components/layout/BotaoTema";
-import { LogoSertao } from "@/components/ui/LogoSertao";
 
 const DESTAQUES = [
-  { icone: Calculator, titulo: "Preço certo em cada canal", texto: "Taxas e faixas de comissão da Shopee e do Mercado Livre, com o lucro real de cada venda." },
-  { icone: CalendarDays, titulo: "Nada passa batido", texto: "Feriados do seu estado, datas que vendem e contas a pagar no mesmo calendário." },
-  { icone: ShieldCheck, titulo: "Seus dados, só seus", texto: "Cada conta isolada no banco, com backup e exportação quando quiser." },
+  { icone: ChartNoAxesCombined, titulo: "Resultado oficial", texto: "Faturamento, DRE e margem líquida do fechamento diário." },
+  { icone: Wallet, titulo: "Caixa e compromissos", texto: "Saldos, contas a pagar e repasses dos marketplaces." },
+  { icone: Boxes, titulo: "Operação", texto: "Produtos, preço mínimo, estoque, compras e PDV." },
 ];
 
 /**
- * Casca das telas de autenticação (entrar, criar conta, recuperar senha, redefinir senha).
+ * Casca das telas de autenticação (entrar, recuperar senha, redefinir senha).
  *
- * Em tela grande, divide em duas: à esquerda a marca e o que o sistema resolve (quem chega
- * pelo login também está decidindo se fica), à direita o formulário. No celular, só o
- * formulário. O logo e o "Voltar ao início" levam à página inicial; o tema troca ali mesmo.
+ * Em tela grande, divide em duas: à esquerda a marca, à direita o formulário. No celular, só o
+ * formulário. O tema troca ali mesmo.
  */
 export function CartaoAuth({ titulo, descricao, children, rodape }: { titulo: string; descricao?: string; children: ReactNode; rodape?: ReactNode }) {
   return (
@@ -24,20 +21,23 @@ export function CartaoAuth({ titulo, descricao, children, rodape }: { titulo: st
           modo noturno virava um verde-limão com texto preto. */}
       <aside className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-marca-fundo text-marca-texto p-10 xl:p-14">
         <FundoMarca />
-        <Link href="/" className="relative flex items-center gap-2 w-fit rounded-md">
-          <span className="rounded-lg bg-marca-texto p-1">
-            <LogoSertao tamanho={32} prioridade />
+        <div className="relative flex items-center gap-2.5">
+          <span aria-hidden className="grid place-items-center w-9 h-9 rounded-md border border-marca-sol/60 text-marca-sol font-semibold">
+            S
           </span>
-          <span className="font-semibold tracking-tight text-xl">Sertão</span>
-        </Link>
+          <span className="leading-tight">
+            <span className="block font-semibold tracking-tight text-lg">Sertão</span>
+            <span className="block text-xs text-marca-texto-suave">Gestão da empresa · uso restrito</span>
+          </span>
+        </div>
         <div className="relative max-w-md">
           <p className="text-3xl xl:text-4xl font-semibold tracking-tight leading-tight">
-            Saiba quanto cobrar, quanto tem e <span className="text-marca-sol">quanto lucra</span> de verdade.
+            Tudo da empresa em <span className="text-marca-sol">um painel</span>.
           </p>
           <ul className="mt-9 space-y-5">
             {DESTAQUES.map(({ icone: Icone, titulo: t, texto }) => (
               <li key={t} className="flex items-start gap-3">
-                <span className="mt-0.5 rounded-lg bg-marca-realce border border-marca-borda w-9 h-9 flex items-center justify-center shrink-0 text-marca-sol">
+                <span className="mt-0.5 rounded-md bg-marca-realce border border-marca-borda w-9 h-9 flex items-center justify-center shrink-0 text-marca-sol">
                   <Icone size={18} aria-hidden />
                 </span>
                 <span>
@@ -48,26 +48,22 @@ export function CartaoAuth({ titulo, descricao, children, rodape }: { titulo: st
             ))}
           </ul>
         </div>
-        <p className="relative text-xs text-marca-texto-suave">Gestão para quem vende online e no WhatsApp.</p>
+        <p className="relative text-xs text-marca-texto-suave">Acesso exclusivo do dono. Dados isolados no banco.</p>
       </aside>
 
       <main className="relative flex items-center justify-center px-4 pt-16 pb-8 lg:py-8">
-        <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-text-secondary hover:bg-surface-2 hover:text-text-primary"
-          >
-            <ArrowLeft size={16} aria-hidden /> Voltar ao início
-          </Link>
+        <div className="absolute top-4 right-4">
           <BotaoTema />
         </div>
         <div className="w-full max-w-sm">
-          <Link href="/" className="flex items-center gap-2 mb-6 w-fit rounded-md lg:hidden">
-            <LogoSertao tamanho={36} prioridade />
+          <div className="flex items-center gap-2 mb-6 lg:hidden">
+            <span aria-hidden className="grid place-items-center w-8 h-8 rounded-md bg-marca-fundo text-marca-sol font-semibold">
+              S
+            </span>
             <span className="font-semibold tracking-tight text-text-primary text-lg">Sertão</span>
-          </Link>
+          </div>
 
-          <div className="bg-surface-1 border border-border rounded-xl shadow-elev-2 p-6 sm:p-7">
+          <div className="bg-surface-1 border border-border rounded-lg shadow-elev-2 p-6 sm:p-7">
             <h1 className="text-xl font-semibold tracking-tight text-text-primary mb-1">{titulo}</h1>
             {descricao && <p className="text-sm text-text-secondary mb-5">{descricao}</p>}
             {!descricao && <div className="mb-5" />}

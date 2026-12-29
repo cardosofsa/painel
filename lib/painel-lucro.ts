@@ -136,3 +136,58 @@ export function alertasLucro(p: PainelLucro, hoje: string): AlertaLucro[] {
   });
   return saida.sort((a, b) => Number(b.gravidade === "critico") - Number(a.gravidade === "critico"));
 }
+
+export interface ResumoExecutivo {
+  /** Mês mais recente importado. */
+  mes: string;
+  ultimoDia: string;
+  diasFechados: number;
+  dre: Dre;
+  margemLiquida: number | null;
+  margemPreAds: number | null;
+  meta: number;
+  despesasConfirmadas: boolean;
+  /** Ano do mês mais recente: soma de todos os meses importados desse ano. */
+  ano: { ano: string; meses: number; faturamento: number; liquido: number; diasFechados: number };
+  /** Faturamento do ano no ritmo diário atual, contra a meta anual. */
+  projecaoAnual: number;
+  progressoMeta: number;
+  /** Faturamento por dia do mês mais recente, consolidado. */
+  serie: { data: string; faturamento: number; lucro: number }[];
+}
+
+/**
+ * Números do topo da Visão geral, tirados do fechamento (a fonte oficial), não das vendas
+ * soltas do sistema. `paineis` pode vir em qualquer ordem; só entram os do ano do mais recente.
+ */
+export function resumoExecutivo(paineis: PainelLucro[]): ResumoExecutivo | null {
+  if (paineis.length === 0) return null;
+  const ordenados = [...paineis].sort((a, b) => a.mes.localeCompare(b.mes));
+  const atual = ordenados.at(-1)!;
+  const ano = atual.mes.slice(0, 4);
+  const doAno = ordenados.filter((p) => p.mes.startsWith(ano));
+  const dre = dreDoMes(atual);
+  const diasAtual = datas(atual);
+  const anoTotais = doAno.reduce(
+    (t, p) => {
+      const d = dreDoMes(p);
+      return { faturamento: t.faturamento + d.faturamento, liquido: t.liquido + d.liquido, dias: t.dias + datas(p).length };
+    },
+    { faturamento: 0, liquido: 0, dias: 0 },
+  );
+  const projecaoAnual = anoTotais.dias ? (anoTotais.faturamento / anoTotais.dias) * 365 : 0;
+  return {
+    mes: atual.mes,
+    ultimoDia: diasAtual.at(-1)!,
+    diasFechados: diasAtual.length,
+    dre,
+    margemLiquida: margem(dre.liquido, dre.faturamento),
+    margemPreAds: margem(dre.preAds, dre.faturamento),
+    meta: atual.meta,
+    despesasConfirmadas: atual.despesas_confirmadas,
+    ano: { ano, meses: doAno.length, faturamento: anoTotais.faturamento, liquido: anoTotais.liquido, diasFechados: anoTotais.dias },
+    projecaoAnual,
+    progressoMeta: anoTotais.faturamento / META_ANUAL,
+    serie: porDia(atual).map((d) => ({ data: d.data, faturamento: d.faturamento, lucro: d.posAds })),
+  };
+}

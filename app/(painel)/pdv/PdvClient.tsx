@@ -7,7 +7,8 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Card } from "@/components/ui/Card";
 import { Modal } from "@/components/ui/Modal";
 import { useConfirm } from "@/components/ui/ConfirmModal";
-import { formatBRL } from "@/lib/format";
+import Link from "next/link";
+import { classeValor, formatBRL } from "@/lib/format";
 import { GradeProdutos } from "./GradeProdutos";
 import { Carrinho, calcularDesconto, calcularSubtotal, type EstadoCarrinho } from "./Carrinho";
 import { CheckoutModal, type DadosCheckout } from "./CheckoutModal";
@@ -45,7 +46,10 @@ export function PdvClient({
   userId = null,
   operadorId = null,
   pix = null,
+  caixaHoje = null,
 }: {
+  /** Vendas de hoje (sem canceladas); null = não deu para ler. */
+  caixaHoje?: { vendas: number; total: number; lucro: number } | null;
   /** Pix da loja (perfil_negocio) para o QR no pagamento; null = não configurado. */
   pix?: PixLoja | null;
   /** 11.8: turno atual (vai com a venda guardada sem internet). */
@@ -376,7 +380,35 @@ export function PdvClient({
 
   return (
     <>
-      <PageHeader title="PDV" />
+      <PageHeader
+        eyebrow="Venda presencial"
+        title="Ponto de venda"
+        descricao="Busque ou leia o código de barras, monte o carrinho e cobre."
+        actions={
+          caixaHoje && (
+            <Link
+              href="/vendas"
+              title="Ver as vendas"
+              className="flex items-stretch divide-x divide-border rounded-md border border-border bg-surface-1 shadow-elev-1 text-sm hover:border-border-forte"
+            >
+              <span className="px-3 py-1.5">
+                <span className="block text-xs uppercase tracking-wider text-text-tertiary">Hoje</span>
+                <span className="font-mono font-semibold text-text-primary">
+                  {caixaHoje.vendas} {caixaHoje.vendas === 1 ? "venda" : "vendas"}
+                </span>
+              </span>
+              <span className="px-3 py-1.5">
+                <span className="block text-xs uppercase tracking-wider text-text-tertiary">Total</span>
+                <span className="font-mono font-semibold text-text-primary">{formatBRL(caixaHoje.total)}</span>
+              </span>
+              <span className="px-3 py-1.5 max-sm:hidden">
+                <span className="block text-xs uppercase tracking-wider text-text-tertiary">Lucro</span>
+                <span className={`font-mono font-semibold ${classeValor(caixaHoje.lucro)}`}>{formatBRL(caixaHoje.lucro)}</span>
+              </span>
+            </Link>
+          )
+        }
+      />
       {offline.barra}
       {credito && (
         <p className="mb-4 rounded-md border border-accent/40 bg-accent-soft px-3 py-2 text-sm text-accent">

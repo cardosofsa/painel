@@ -21,45 +21,44 @@
    ============================================================ */
 
 :root {
-  --background: #fafafa;
+  --background: #f3f5f8;
   --surface-1: #ffffff;
-  --surface-2: #f4f4f5;
-  --surface-3: #e4e4e7;
-  --border: #d9d9de;
-  --border-forte: #c2c2c9;
+  --surface-2: #eef1f5;
+  --surface-3: #dfe4eb;
+  --border: #d3d9e2;
+  --border-forte: #b5bfcc;
 
-  --text-primary: #18181b;
-  --text-secondary: #52525b;
-  /* #71717a passaria sobre branco (4,83), mas cai para 4,40 sobre `--surface-2`, que é o
-     fundo da linha em hover — e é justamente lá que o texto terciário da tabela vive. */
-  --text-tertiary: #6b6b74;
+  --text-primary: #0f1b2d;
+  --text-secondary: #3e4a5c;
+  /* Terciário precisa passar 4,5:1 também sobre `--surface-2` (linha em hover). */
+  --text-tertiary: #5a6678;
 
-  --accent: #3b4d1f;
-  --accent-hover: #2c3a17;
-  --accent-soft: #e8ede0;
+  /* Azul-marinho institucional (2027): a cor de relatório de resultados e de RI. */
+  --accent: #133f78;
+  --accent-hover: #0d3060;
+  --accent-soft: #e4ecf7;
   --accent-on: #ffffff;
 
-  /* Faixa da marca (lateral do login/cadastro, chamada final da página inicial). Não usa o
-     accent porque no escuro ele vira um verde-limão claro com texto preto: berrante, e
-     o fundo da marca precisa continuar escuro nos dois temas. */
-  --marca-fundo: #2f3e18;
-  --marca-realce: #44592a;
-  --marca-borda: #4f6532;
-  --marca-texto: #f7f8f2;
-  --marca-texto-suave: #d3dbc3;
-  --marca-sol: #e9b949;
+  /* Faixa da marca: barra lateral e lateral do login. Marinho profundo nos dois temas,
+     com um dourado discreto para o realce (selo de item ativo). */
+  --marca-fundo: #0c1e38;
+  --marca-realce: #17335b;
+  --marca-borda: #23426d;
+  --marca-texto: #f2f5fa;
+  --marca-texto-suave: #b4c2d6;
+  --marca-sol: #d6a940;
 
-  --positive: #15803d;
-  --positive-soft: #f0fdf4;
-  --negative: #dc2626;
-  --negative-soft: #fef2f2;
+  --positive: #0f7a3d;
+  --positive-soft: #ebf7ef;
+  --negative: #c42b2b;
+  --negative-soft: #fcefef;
 
-  --radius: 0.5rem;
+  --radius: 0.375rem;
 
   /* Elevação. Nível 1 = card e botão, 2 = popover, 3 = modal. */
-  --sombra-1: 0 1px 2px 0 rgb(24 24 27 / 0.05);
-  --sombra-2: 0 4px 12px -2px rgb(24 24 27 / 0.1), 0 2px 4px -2px rgb(24 24 27 / 0.06);
-  --sombra-3: 0 16px 40px -8px rgb(24 24 27 / 0.18), 0 4px 12px -4px rgb(24 24 27 / 0.1);
+  --sombra-1: 0 1px 2px 0 rgb(15 27 45 / 0.06);
+  --sombra-2: 0 4px 12px -2px rgb(15 27 45 / 0.1), 0 2px 4px -2px rgb(15 27 45 / 0.06);
+  --sombra-3: 0 16px 40px -8px rgb(15 27 45 / 0.18), 0 4px 12px -4px rgb(15 27 45 / 0.1);
 
   /* Movimento. Antes havia 150ms (padrão do Tailwind), 200ms e 180ms convivendo sem
      critério; agora são dois valores e uma curva só. */
@@ -85,37 +84,37 @@
   --grafico-2: #bf7c00;
   --grafico-3: #7d5ec4;
   --grafico-4: #6f9a30;
-  --grafico-grade: #e9e9ec;
+  --grafico-grade: #e6eaf0;
 }
 
 :root[data-theme="dark"] {
-  --background: #0a0a0c;
-  --surface-1: #18181b;
-  --surface-2: #232326;
-  --surface-3: #2e2e33;
-  --border: #35353c;
-  --border-forte: #47474f;
+  --background: #0a1019;
+  --surface-1: #121a25;
+  --surface-2: #1a2430;
+  --surface-3: #232f3e;
+  --border: #2b3747;
+  --border-forte: #3c4a5d;
 
-  --text-primary: #f4f4f5;
-  --text-secondary: #b4b4bd;
-  --text-tertiary: #8a8a94;
+  --text-primary: #eef2f7;
+  --text-secondary: #b3bfcd;
+  --text-tertiary: #8b98aa;
 
-  --accent: #8fae55;
-  --accent-hover: #a0bf64;
-  --accent-soft: #232b18;
-  --accent-on: #0a0a0c;
+  --accent: #74a6e6;
+  --accent-hover: #8fb8ee;
+  --accent-soft: #15263c;
+  --accent-on: #0a1019;
 
-  --marca-fundo: #141b0c;
-  --marca-realce: #222d14;
-  --marca-borda: #2c3a1b;
-  --marca-texto: #eef2e6;
-  --marca-texto-suave: #b4c09e;
-  --marca-sol: #e0b04a;
+  --marca-fundo: #08131f;
+  --marca-realce: #13243a;
+  --marca-borda: #1d3350;
+  --marca-texto: #eef2f7;
+  --marca-texto-suave: #a9b7ca;
+  --marca-sol: #dcb04e;
 
   --positive: #4ade80;
-  --positive-soft: #14291d;
+  --positive-soft: #10281b;
   --negative: #f87171;
-  --negative-soft: #2d1616;
+  --negative-soft: #2d1618;
 
   /* No escuro a sombra preta some no fundo preto. A elevação vem de um halo claro na
      borda superior, que é como o olho lê "isto está mais perto". */
@@ -127,7 +126,7 @@
   --grafico-2: #bd8420;
   --grafico-3: #9b7fd4;
   --grafico-4: #7d9c45;
-  --grafico-grade: #2a2a2f;
+  --grafico-grade: #222d3a;
 }
 
 @theme inline {
@@ -310,25 +309,6 @@ body {
     14px 100%,
     14px 100%;
   background-attachment: local, local, scroll, scroll;
-}
-
-/* Página inicial: seção que entra ao rolar (`components/landing/Revelar.tsx`). Só o que
-   o script marcou como "aguardando" fica escondido; sem script, tudo aparece. */
-.revelar {
-  transition:
-    opacity 600ms var(--curva),
-    transform 600ms var(--curva);
-}
-.revelar[data-revelar="aguardando"] {
-  opacity: 0;
-  transform: translateY(16px);
-}
-
-/* Fundo do topo da página inicial: brilho do accent suave, segue o tema pelos tokens. */
-.fundo-hero {
-  background:
-    radial-gradient(60% 55% at 85% 20%, var(--accent-soft) 0%, transparent 70%),
-    radial-gradient(40% 40% at 5% 0%, var(--accent-soft) 0%, transparent 70%);
 }
 
 /*

@@ -100,13 +100,7 @@ export function LoginClient() {
     <CartaoAuth
       titulo="Entrar"
       rodape={
-        <>
-          Não tem conta?{" "}
-          <Link href="/signup" className="text-accent hover:underline">
-            Criar conta
-          </Link>
-          <LinksLegais className="mt-2" />
-        </>
+<LinksLegais />
       }
     >
       <form onSubmit={entrar}>

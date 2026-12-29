@@ -77,16 +77,8 @@ describe("abaDaRota", () => {
 });
 
 describe("rotaEhLivre", () => {
-  it("reconhece /admin e suas subrotas", () => {
-    expect(rotaEhLivre("/admin")).toBe(true);
-    expect(rotaEhLivre("/admin/contas")).toBe(true);
-  });
-
-  it("não confunde /admin com um prefixo parecido", () => {
-    expect(rotaEhLivre("/administrativo")).toBe(false);
-  });
-
-  it("rota comum não é livre", () => {
+  it("sem painel master, nenhuma rota é livre", () => {
+    expect(rotaEhLivre("/admin")).toBe(false);
     expect(rotaEhLivre("/vendas")).toBe(false);
   });
 });
@@ -107,7 +99,7 @@ describe("podeAcessarRota", () => {
     expect(podeAcessarRota([], "/configuracoes")).toBe(true);
   });
 
-  it("deixa passar rota que não é de aba nenhuma (o /admin tem trava própria no middleware)", () => {
+  it("deixa passar rota que não é de aba nenhuma", () => {
     expect(podeAcessarRota([], "/admin")).toBe(true);
     expect(podeAcessarRota([], "/rota-desconhecida")).toBe(true);
   });

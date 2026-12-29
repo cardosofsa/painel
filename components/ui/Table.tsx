@@ -16,7 +16,7 @@ const alignClass = {
 export function Table({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <div className={`overflow-x-auto rolagem-lateral ${className}`}>
-      <table className="w-full border-collapse text-sm">{children}</table>
+      <table className="w-full border-collapse text-sm [&_tbody_tr:nth-child(even)]:bg-surface-2/45">{children}</table>
     </div>
   );
 }
@@ -48,7 +48,7 @@ export function Th({
     <th
       scope="col"
       aria-sort={onOrdenar ? (ordem === "asc" ? "ascending" : ordem === "desc" ? "descending" : "none") : undefined}
-      className={`text-xs uppercase tracking-wide text-text-tertiary font-medium px-3 py-2.5 border-b border-border whitespace-nowrap ${
+      className={`text-xs uppercase tracking-wider text-text-secondary font-semibold px-3 py-2.5 border-b border-border-forte whitespace-nowrap ${
         alignClass[align]
       } ${secundaria ? "hidden sm:table-cell" : ""}`}
     >

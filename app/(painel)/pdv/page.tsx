@@ -6,8 +6,9 @@ import { acessoAtual } from "@/lib/supabase/acesso-servidor";
 import type { ProdutoPdv, ClientePdv, ContaPdv, FormaPagamentoPdv } from "./tipos";
 import type { Metadata } from "next";
 import { carregarCrediario } from "@/lib/crediario-servidor";
+import { inicioDiaBrasil } from "@/lib/format";
 
-export const metadata: Metadata = { title: "PDV" };
+export const metadata: Metadata = { title: "Ponto de venda" };
 
 type Cliente = Awaited<ReturnType<typeof createClient>>;
 
@@ -81,7 +82,18 @@ export default async function PdvPage({ searchParams }: { searchParams: Promise<
 
   // 0055: só para saber se mostra "Cotar frete" (o token nunca sai do servidor).
   // Pix da loja (0065) para o QR no pagamento; sem a migração/sem chave, volta null.
-  const [freteRes, crediario] = await Promise.all([supabase.from("frete_conexoes").select("token_cifrado").maybeSingle(), carregarCrediario(supabase)]);
+  // Caixa do dia: vendas registradas hoje (horário de Brasília), sem as canceladas.
+  const [freteRes, crediario, hojeRes] = await Promise.all([
+    supabase.from("frete_conexoes").select("token_cifrado").maybeSingle(),
+    carregarCrediario(supabase),
+    supabase.from("vendas").select("total, lucro").neq("status", "cancelada").gte("data_venda", inicioDiaBrasil().toISOString()).limit(1000),
+  ]);
+  const caixaHoje = hojeRes.error
+    ? null
+    : (hojeRes.data ?? []).reduce<{ vendas: number; total: number; lucro: number }>(
+        (t, v) => ({ vendas: t.vendas + 1, total: t.total + Number(v.total), lucro: t.lucro + Number(v.lucro ?? 0) }),
+        { vendas: 0, total: 0, lucro: 0 },
+      );
 
   return (
     <PdvClient
@@ -91,6 +103,7 @@ export default async function PdvPage({ searchParams }: { searchParams: Promise<
       contas={semCartoes((contasRes.data ?? []) as ContaPdv[], await camposCartaoPromessa)}
       freteConectado={!!freteRes.data?.token_cifrado}
       pix={crediario.pix}
+      caixaHoje={caixaHoje}
       creditoTroca={creditoTroca}
       userId={(await acessoAtual())?.userId ?? null}
       operadorId={(await acessoAtual())?.operador?.id ?? null}

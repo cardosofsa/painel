@@ -49,18 +49,15 @@ export const NAV_ITEMS: { id: AbaId; href: string; label: string; icon: IconeNav
 }));
 
 /**
- * Agrupamento visual da barra lateral, por segmento do negócio — puramente de
- * apresentação, não mexe em controle de acesso (isso continua em `lib/acesso.ts`, decidido
- * pela conta master). `dashboard` é o "Home", primeiro item: só o logo como caminho de volta
- * não era óbvio. `configuracoes` também fica de fora: é renderizado à parte, sempre
- * por último, igual já era o link de Administração do master.
+ * Menu de uso pessoal (2027), por área da empresa, na ordem de um relatório gerencial:
+ * resultado primeiro, operação depois. Puramente de apresentação.
+ *
+ * Fora do menu (as telas continuam existindo pela URL e voltam com uma linha aqui):
+ * `clientes` e `vixe`. `configuracoes` é desenhado à parte, sempre por último.
  */
 export const GRUPOS_NAV: { label: string | null; itens: AbaId[] }[] = [
-  // Sem título: a Vixe é uma entrada só no menu; os segmentos dela (Alertas, Preço…)
-  // ficam dentro da própria página, para não encher a barra lateral.
-  { label: null, itens: ["dashboard", "lucro", "vixe"] },
-  { label: "Vendas", itens: ["pdv", "vendas", "catalogo"] },
-  { label: "Produtos & Estoque", itens: ["precificacao", "produtos", "anuncio", "estoque"] },
+  { label: "Resultado", itens: ["dashboard", "lucro", "financeiro"] },
+  { label: "Vendas", itens: ["vendas", "pdv", "catalogo"] },
+  { label: "Produtos", itens: ["produtos", "precificacao", "anuncio", "estoque"] },
   { label: "Compras", itens: ["compras", "fornecedores"] },
-  { label: "Clientes & Financeiro", itens: ["clientes", "financeiro"] },
 ];

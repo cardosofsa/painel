@@ -40,8 +40,8 @@ describe("contraste (função)", () => {
 
 describe("tokensDoBloco", () => {
   it("lê o :root e separa do tema escuro", () => {
-    expect(claro["--text-primary"]).toBe("#18181b");
-    expect(escuro["--text-primary"]).toBe("#f4f4f5");
+    expect(claro["--text-primary"]).toBe("#0f1b2d");
+    expect(escuro["--text-primary"]).toBe("#eef2f7");
   });
 });
 
