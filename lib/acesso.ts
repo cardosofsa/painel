@@ -22,6 +22,7 @@ export const ABAS = [
   { id: "compras", label: "Compras", href: "/compras" },
   { id: "estoque", label: "Estoque", href: "/estoque" },
   { id: "financeiro", label: "Financeiro", href: "/financeiro" },
+  { id: "lucro", label: "Lucro", href: "/lucro" },
   { id: "catalogo", label: "Catálogo", href: "/catalogo" },
   { id: "vixe", label: "Vixe", href: "/vixe" },
   { id: "configuracoes", label: "Configurações", href: "/configuracoes" },
@@ -58,8 +59,9 @@ export function rotaEhLivre(pathname: string): boolean {
  * Abas que uma conta ganha junto com outra, sem o master precisar liberar de novo: "Anúncio"
  * nasceu depois das contas existentes (que não a têm gravada em `perfis_acesso.abas`) e usa
  * as mesmas telas e dados de Produtos. Sem isso, ninguém a veria até uma migração de dados.
+ * "Lucro" acompanha o Financeiro pelo mesmo motivo.
  */
-const ABAS_HERDADAS: Partial<Record<AbaId, AbaId>> = { anuncio: "produtos" };
+const ABAS_HERDADAS: Partial<Record<AbaId, AbaId>> = { anuncio: "produtos", lucro: "financeiro" };
 
 /** Garante as obrigatórias e joga fora id inválido que por acaso tenha entrado no banco. */
 export function normalizarAbas(abas: string[]): AbaId[] {

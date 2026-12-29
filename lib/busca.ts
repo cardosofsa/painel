@@ -39,6 +39,7 @@ export const ATALHOS_EXTRAS: AtalhoTela[] = [
   { rotulo: "Financeiro · A receber", href: "/financeiro?aba=a-receber", aba: "financeiro", sinonimos: "crediario fiado" },
   { rotulo: "Financeiro · Resultado do mês", href: "/financeiro?aba=resultado", aba: "financeiro", sinonimos: "dre lucro liquido anuncios ads" },
   { rotulo: "Financeiro · Histórico de pagamentos", href: "/financeiro?aba=historico", aba: "financeiro" },
+  { rotulo: "Lucro · Preço mínimo por canal", href: "/lucro?aba=produtos", aba: "lucro", sinonimos: "margem desconto maximo shopee mercado livre" },
   { rotulo: "Valor do estoque", href: "/estoque/valor", aba: "estoque", sinonimos: "giro parados cobertura" },
   { rotulo: "Vixe · Alertas", href: "/vixe", aba: "vixe" },
   { rotulo: "Vixe · Preço", href: "/vixe/preco", aba: "vixe" },

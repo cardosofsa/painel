@@ -45,6 +45,11 @@ describe("normalizarAbas", () => {
     expect(normalizarAbas(["pdv"])).not.toContain("anuncio");
   });
 
+  it("Lucro acompanha Financeiro, mas não aparece sozinha", () => {
+    expect(normalizarAbas(["financeiro"])).toContain("lucro");
+    expect(normalizarAbas(["produtos"])).not.toContain("lucro");
+  });
+
   it("acrescenta as obrigatórias à liberação parcial", () => {
     expect(normalizarAbas(["pdv"])).toEqual(["dashboard", "pdv", "configuracoes"]);
   });

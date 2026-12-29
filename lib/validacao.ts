@@ -1269,3 +1269,44 @@ export const custoAvulsoSchema = linhaCustoSchema.extend({ id: z.string().uuid()
 export const importarCustosSchema = z.object({
   linhas: z.array(linhaCustoSchema).min(1, "Nada para importar").max(1000, "Até 1.000 itens por vez"),
 });
+
+// ---------- Tela Lucro (0116) ----------
+
+const reais = z.number().finite().min(-100_000_000).max(100_000_000);
+const contagem = z.number().int().min(0).max(1_000_000);
+const fracaoComSinal = z.number().finite().min(-1000).max(1000);
+const diaIso = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Data inválida");
+const nomeCurto = z.string().max(200);
+const totaisVenda = { pedidos: contagem, faturamento: reais, taxas: reais, imposto: reais, cmv: reais, cmv_pendente: z.boolean() };
+
+/** Arquivo de scripts/painel-lucro/gerar.py. Campo a mais é descartado, não gravado. */
+export const painelLucroSchema = z.object({
+  versao: z.literal(1, "Arquivo de outra versão. Gere de novo no fechamento."),
+  gerado_em: z.string().datetime({ offset: true }),
+  mes: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, "Mês inválido"),
+  aliquota: z.number().finite().min(0).max(1),
+  meta: z.number().finite().min(0).max(1),
+  despesas_confirmadas: z.boolean(),
+  lojas: z.array(nomeCurto).max(20),
+  dias: z.array(z.object({ data: diaIso, loja: nomeCurto, ...totaisVenda, ads: reais.nullable(), ads_parcial: z.boolean() })).min(1, "O arquivo não tem nenhum dia").max(700),
+  ads_acumulado: z.array(z.object({ loja: nomeCurto, inicio: diaIso, fim: diaIso, gasto: reais })).max(200),
+  despesas: z.array(z.object({ loja: nomeCurto, valor: reais })).max(50),
+  skus: z.array(z.object({ loja: nomeCurto, sku: nomeCurto, produto: nomeCurto, qtd: contagem, ...totaisVenda })).max(3000),
+  precos: z
+    .array(
+      z.object({
+        canal: nomeCurto,
+        loja: nomeCurto,
+        anuncio: nomeCurto,
+        variacao: nomeCurto,
+        sku: nomeCurto,
+        preco: reais,
+        custo: reais.nullable(),
+        margem: fracaoComSinal.nullable(),
+        lucro: reais.nullable(),
+        minimo: reais.nullable(),
+        desconto_max: fracaoComSinal.nullable(),
+      }),
+    )
+    .max(3000),
+});

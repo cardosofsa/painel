@@ -32,6 +32,7 @@ const ROTULOS: Record<AbaId, string> = {
   compras: "Compras",
   estoque: "Estoque",
   financeiro: "Financeiro",
+  lucro: "Lucro",
   catalogo: "Catálogo",
   vixe: "Vixe",
   configuracoes: "Configurações",
